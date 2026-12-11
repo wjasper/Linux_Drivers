@@ -34,7 +34,7 @@ def main():
     bth1208LS = BTH_1208LS(sys.argv[1])
   else:
     bth1208LS = BTH_1208LS()
-    
+
   # allow charging with Bluetooth connected.
   data = [1]
   bth1208LS.SettingsMemoryW(0xe, 1, data)

@@ -18,6 +18,9 @@
 from usb_2001TC import usb_2001TC
 import time
 from sys import exit
+import matplotlib
+
+matplotlib.use('TkAgg')
 import matplotlib.pyplot as plt
 
 

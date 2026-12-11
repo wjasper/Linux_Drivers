@@ -159,7 +159,8 @@ class BTH_1208LS(mccBluetoothDevice):
       self.address = discoverDevice(self.target_name)
       if self.address == None:
         print('No device', self.target_name, 'found')
-        return -1
+#        return -1
+        return
 
     # Open the device
     try:
@@ -185,6 +186,8 @@ class BTH_1208LS(mccBluetoothDevice):
 
     self.BuildGainTable_DE()
     self.BuildGainTable_SE()
+
+    return
 
   def BuildGainTable_DE(self):
     """
