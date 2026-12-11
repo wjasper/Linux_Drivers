@@ -137,7 +137,6 @@ class usb_2001TC(mccUSB):
   #################################
 
   def Blink(self, count):
-
     """
     This command causes the LED to blink.
     """

@@ -65,7 +65,7 @@ class Thermocouple:
     elif 630.615 < degc <= 1820:
       c = tab2
     else:
-      raise ValueError("Temperature specified is out of range for Type B thermocouple")
+      raise ValueError(f"Temperature {degc} specified is out of range for Type B thermocouple")
 
     e = 0
     for p in range(0, len(c)):
@@ -120,7 +120,7 @@ class Thermocouple:
     elif 2.431 < mv <= 13.820:
       c = tab2
     else:
-      raise ValueError("Voltage specified is out of range for Type B thermocouple")
+      raise ValueError(f"Voltage {mv} specified is out of range for Type B thermocouple")
 
     t = 0.0
     for p in range(0, len(c)):
@@ -175,7 +175,7 @@ class Thermocouple:
     elif 0 < degc <= 1000:
       c = tab2
     else:
-      raise ValueError("Temperature specified is out of range for Type E thermocouple")
+      raise ValueError(f"Temperature {degc} specified is out of range for Type E thermocouple")
 
     e = 0
     for p in range(0, len(c)):
@@ -231,7 +231,7 @@ class Thermocouple:
     elif 0.0 < mv <= 76.373:
       c = tab2
     else:
-      raise ValueError("Voltage specified is out of range for Type E thermocouple")
+      raise ValueError(f"Voltage {mv} specified is out of range for Type E thermocouple")
 
     t = 0.0
     for p in range(0, len(c)):
@@ -277,7 +277,7 @@ class Thermocouple:
     elif 760 < degc <= 1200:
       c = tab2
     else:
-      raise ValueError("Temperature specified is out of range for Type J thermocouple")
+      raise ValueError(f"Temperature {degc} specified is out of range for Type J thermocouple")
 
     e = 0
     for p in range(0, len(c)):
@@ -347,7 +347,7 @@ class Thermocouple:
     elif 42.914 < mv <= 69.553:
       c = tab3
     else:
-      raise ValueError("Voltage specified is out of range for Type J thermocouple")
+      raise ValueError(f"Voltage {mv} specified is out of range for Type J thermocouple")
 
     t = 0.0
     for p in range(0, len(c)):
@@ -406,7 +406,7 @@ class Thermocouple:
     elif 0 < degc <= 1372:
       c = tab2
     else:
-      raise ValueError("Temperature specified is out of range for Type K thermocouple")
+      raise ValueError(f"Temperature {degc} specified is out of range for Type K thermocouple")
 
     e = 0
     for p in range(0, len(c)):
@@ -481,7 +481,7 @@ class Thermocouple:
     elif 20.644 < mv <= 54.886:
       c = tab3
     else:
-      raise ValueError("Voltage specified is out of range for Type K thermocouple")
+      raise ValueError(f"Voltage {mv} specified is out of range for Type K thermocouple")
 
     t = 0.0
     for p in range(0, len(c)):
@@ -531,7 +531,7 @@ class Thermocouple:
     elif 0 < degc <= 1300:
      c = tab2
     else:
-      raise ValueError("Temperature specified is out of range for Type N thermocouple")
+      raise ValueError(f"Temperature {degc} specified is out of range for Type N thermocouple")
 
     e = 0
     for p in range(0, len(c)):
@@ -603,7 +603,7 @@ class Thermocouple:
     elif 20.613 < mv <= 47.513:
       c = tab3
     else:
-      raise ValueError("Voltage specified is out of range for Type N thermocouple")
+      raise ValueError(f"Voltage {mv} specified is out of range for Type N thermocouple")
 
     t = 0.0
     for p in range(0, len(c)):
@@ -661,7 +661,7 @@ class Thermocouple:
     elif 1664.5 < degc <= 1768.1:
       c = tab3
     else:
-      raise ValueError("Temperature specified is out of range for Type R thermocouple")
+      raise ValueError(f"Temperature {degc} specified is out of range for Type R thermocouple")
 
     e = 0
     for p in range(0, len(c)):
@@ -754,7 +754,7 @@ class Thermocouple:
     elif 19.739 < mv <= 21.103:
       c = tab4
     else:
-      raise ValueError("Voltage specified is out of range for Type R thermocouple")
+      raise ValueError(f"Voltage {mv} specified is out of range for Type R thermocouple")
 
     t = 0.0
     for p in range(0, len(c)):
@@ -811,7 +811,7 @@ class Thermocouple:
     elif 1664.5 < degc <= 1768.1:
       c = tab3
     else:
-      raise ValueError("Temperature specified is out of range for Type S thermocouple")
+      raise ValueError(f"Temperature {degc} specified is out of range for Type S thermocouple")
 
     e = 0
     for p in range(0, len(c)):
@@ -899,7 +899,7 @@ class Thermocouple:
     elif 17.536 < mv <= 18.693:
       c = tab4
     else:
-      raise ValueError("Voltage specified is out of range for Type S thermocouple")
+      raise ValueError(f"Voltage {mv} specified is out of range for Type S thermocouple")
 
     t = 0.0
     for p in range(0, len(c)):
@@ -954,7 +954,7 @@ class Thermocouple:
     elif 0 < degc <= 400:
       c = tab2
     else:
-      raise ValueError("Temperature specified is out of range for Type T thermocouple")
+      raise ValueError(f"Temperature {degc} specified is out of range for Type T thermocouple")
 
     e = 0
     for p in range(0, len(c)):
@@ -1006,7 +1006,7 @@ class Thermocouple:
     elif 0 < mv <= 20.872:
       c = tab2
     else:
-      raise ValueError("Voltage specified is out of range for Type T thermocouple")
+      raise ValueError(f"Voltage {mv} specified is out of range for Type T thermocouple")
 
     t = 0.0
     for p in range(0, len(c)):
@@ -1035,7 +1035,7 @@ class Thermocouple:
     elif type == 't':
       return self.typet_to_mv(degc)
     else:
-      raise ValueError('temp_to_mv: Unknown thermocouple type')
+      raise ValueError(f"temp_to_mv: Unknown thermocouple type {type}")
 
   def mv_to_temp(self, type, mv):
     '''
@@ -1059,5 +1059,5 @@ class Thermocouple:
     elif type == 't':
       return self.mv_to_typet(mv)
     else:
-      raise ValueError('mv_to_temp: Unknown thermocouple type')
+      raise ValueError(f"mv_to_temp: Unknown thermocouple type {type}")
 
