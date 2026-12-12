@@ -30,7 +30,7 @@ def toContinue():
     return False
 
 def main():
-  # initalize the class
+  # initialize the class
   try:
     usb2600 = usb_2633()
     print("USB-2633 device found.")
@@ -115,7 +115,7 @@ def main():
       usb2600.DTristateW(usb2600.DIO_A, 0x00)
       usb2600.DTristateW(usb2600.DIO_B, 0xff)
       
-      print("Digital Port Tristate Register A = ", hex(usb2600.DTristateR(usb2600.DIO_A))) # outupt Port A
+      print("Digital Port Tristate Register A = ", hex(usb2600.DTristateR(usb2600.DIO_A))) # output Port A
       print("Digital Port Tristate Register B = ", hex(usb2600.DTristateR(usb2600.DIO_B))) # input Port B
       while True:
         value = int(input('Enter a hex number [0-0xff]: '),16) & 0xff 
@@ -181,7 +181,7 @@ def main():
       print("Hit any key to exit")
       frequency = float(input("Enter desired sampling frequency (greater than 1000): "))
       usb2600.AInScanStop()
-      nScans = 0  # for conitnuous mode
+      nScans = 0  # for continuous mode
       nChan = 64  # 64 channels
       gain = usb2600.BP_10V
       for channel in range(nChan):

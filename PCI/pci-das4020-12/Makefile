@@ -1,7 +1,7 @@
 ##############################################################################
 #	Makefile for building:
 #
-#	pci-das4020-12.o: PCI-DAS4020-12 A/D adapater Linux loadable module.
+#	pci-das4020-12.o: PCI-DAS4020-12 A/D adapter Linux loadable module.
 #	test-das4020:     Program to test adc module
 #
 #        Copyright (C) 2004

@@ -30,7 +30,7 @@ def toContinue():
     return False
 
 def main():
-  # initalize the class
+  # initialize the class
   try:
     dio32HS = usb_dio32HS()
     print("USB-DIO32HS device found.")

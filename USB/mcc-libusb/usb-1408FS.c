@@ -52,7 +52,7 @@
 #define SET_TRIGGER      (0x42) // Configure external trigger
 #define SET_SYNC         (0x43) // Configure sync input/output
 #define GET_STATUS       (0x44) // Get device status
-#define SET_CAL          (0x45) // Set calibaration output
+#define SET_CAL          (0x45) // Set calibration output
 #define GET_ALL          (0x46) // Get all analog and digital input values
 
 #define PREPARE_DOWNLOAD (0x50) // Prepare for program memory download
@@ -837,7 +837,7 @@ uint16_t usbGetStatus_USB1408FS(libusb_device_handle *udev)
 void usbReadMemory_USB1408FS( libusb_device_handle *udev, uint16_t address, uint8_t count, uint8_t memory[])
 {
   // Addresses 0x000 - 0x07F are reserved for firmware data
-  // Addresses 0x080 - 0x3FF are available for use as calibraion or user data
+  // Addresses 0x080 - 0x3FF are available for use as calibration or user data
 
   int transferred;
   uint8_t data[64];
@@ -876,7 +876,7 @@ int usbWriteMemory_USB1408FS(libusb_device_handle *udev, uint16_t address, uint8
 {
    /* 
     This command writes to the non-volatile EEPROM memory on the
-    device. The non-volatile memory is used to store clibration
+    device. The non-volatile memory is used to store calibration
     coefficients, system information, and user data. 
 
     Locations 0x000-0x07F are reserved for firmware and my not be written.

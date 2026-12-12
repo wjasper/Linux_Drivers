@@ -27,7 +27,7 @@ def toContinue():
     return False
 
 def main():
-  # initalize the class
+  # initialize the class
   try:
      dev = usb_dio96H()       # USB-DIO96H
   except:

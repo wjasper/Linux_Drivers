@@ -161,8 +161,8 @@ class usb_3100(mccUSB):    # HID USB-31XX devices
     I_out = (k/2^16) * 5V/249 Ohm    for 0-20mA range.
 
     where k is the value written to the device.  The current output
-    value is independent of the rnage selection.  A current and
-    voltage are always ouptut for a given vluae.
+    value is independent of the range selection.  A current and
+    voltage are always output for a given vluae.
 
     channel: the channel to write (0-15)
     value:   the value to write
@@ -195,7 +195,7 @@ class usb_3100(mccUSB):    # HID USB-31XX devices
 
   def AOutConfig(self, channel, gain):
     """
-    This command configures the output range of an analog outout
+    This command configures the output range of an analog output
     channel.  The output will be set to 0V in the selected range, so
     an AOut is not needed after this command.
 
@@ -299,7 +299,7 @@ class usb_3100(mccUSB):    # HID USB-31XX devices
 
     Unlock sequence: Write 2 bytes with the value 0xAA55 to address
     0x500 to unlock.  The unlock status can be checked with GetStatus.
-    The unlock will remian in effect until the device is powered off
+    The unlock will remain in effect until the device is powered off
     or reset.
 
     address:  the start address for the write
@@ -394,7 +394,7 @@ class usb_3100(mccUSB):    # HID USB-31XX devices
 
     Other memory:  Any number of bytes up to te maximum may be sent.
 
-    address: the start address for this portion of pgrogram memory.
+    address: the start address for this portion of program memory.
     count:   the number of bytes of data (max 32)
     data:    the program data (max 32 bytes)
     """
@@ -409,7 +409,7 @@ class usb_3100(mccUSB):    # HID USB-31XX devices
   def WriteSerial(self, serial):
     """
     This command sends a new serial number to the device.  The serial number consists
-    of 8 bytes, typically ASCII numberic or hexadecimal digits (i.e. "00000001").
+    of 8 bytes, typically ASCII numeric or hexadecimal digits (i.e. "00000001").
     Note: The new serial number will be programmed but not used until hardware reset.
     """
     self.h.write(self.WRITE_SERIAL,serial[0:8])

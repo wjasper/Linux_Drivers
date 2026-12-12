@@ -30,7 +30,7 @@ def toContinue():
     return False
   
 def main():
-  # initalize the class
+  # initialize the class
   usb1208FS = usb_1208FS()
 
   print('wMaxPacketSize =', usb1208FS.wMaxPacketSize)  

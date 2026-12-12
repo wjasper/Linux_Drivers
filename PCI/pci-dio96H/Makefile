@@ -2,7 +2,7 @@
 #	
 #	Makefile for building:
 #
-#		pci-dio96H.o:  PCI-DIO96H adapater Linux loadable module.
+#		pci-dio96H.o:  PCI-DIO96H adapter Linux loadable module.
 #		test-dio96H:   Program to test dio96H module
 #
 #               Copyright (C) May 21, 2005

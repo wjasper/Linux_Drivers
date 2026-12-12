@@ -70,7 +70,7 @@ static int wMaxPacketSize;  // will be the same for all devices of this type so
 
 void usbBuildGainTable_USB20X(libusb_device_handle *udev, float table[NCHAN_USB20X][2])
 {
-  /* Builds a lookup table of calibration coefficents to translate values into voltages:
+  /* Builds a lookup table of calibration coefficients to translate values into voltages:
      The calibration coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 
@@ -189,7 +189,7 @@ void usbDLatchW_USB20X(libusb_device_handle *udev, uint8_t data)
 uint16_t usbAIn_USB20X(libusb_device_handle *udev, uint8_t channel)
 {
   /*
-    This command reads the value of an anlog input channel.  This command will result
+    This command reads the value of an analog input channel.  This command will result
     in a bus stall if an AInScan is currently running.
   */
   uint16_t value;
@@ -212,7 +212,7 @@ void usbAInScanStart_USB20X(libusb_device_handle *udev, uint32_t count, double f
      32-bit timer running at a base rate of 70 MHz.  The timer is
      controlled by pacer_period.  The value is the period of the ADC
      conversions.  A pulse will be output at the PACER_OUT pin at
-     every pacer_period internval The equation for calculating
+     every pacer_period interval The equation for calculating
      pacer_period is:
 
      pacer_period = [70 MHz / (A/D frequency)] - 1
@@ -364,7 +364,7 @@ void usbAInScanClearFIFO_USB20X(libusb_device_handle *udev)
 
 void usbAInBulkFlush_USB20X(libusb_device_handle *udev, uint8_t count)
 {
-  /* This comman will send a specified number of empty bulk IN packets. */
+  /* This command will send a specified number of empty bulk IN packets. */
   uint8_t requesttype = (DEVICE_TO_HOST | VENDOR_TYPE | DEVICE_RECIPIENT);
   libusb_control_transfer(udev, requesttype, AIN_BULK_FLUSH, 0x0, 0x0, (unsigned char *) &count, 0x1, HS_DELAY);
 }

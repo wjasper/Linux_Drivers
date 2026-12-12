@@ -105,7 +105,7 @@ typedef struct BOARD_REC {
   u8 *base2;                   // virtural address of PCI-DAS4020/12 reg
   u8 *base3;                   // virtural address of FIFO
   u8 dio_reg;                  // DIO control register
-  int  irq;                    // IRQ inturrepts 
+  int  irq;                    // IRQ interrupts 
   int  busyRead;               // busy = TRUE, free = FALSE
   int  busyWrite;              // busy = TRUE, free = FALSE
   int  nchannels;              // Number of active channels 1, 2 or 4
@@ -115,7 +115,7 @@ typedef struct BOARD_REC {
                                // and final (termination) read, nonblockFile
                                // stores which open file requested theread. 
   struct dma_desc *chain_desc; // dma chaining descriptor
-  void **dma_virt_tbl;         // virtual kernal (cpu) address of dma buffer table
+  void **dma_virt_tbl;         // virtual kernel (cpu) address of dma buffer table
   dma_addr_t *dma_bus_addr_tbl; // table of bus addresses of the DMA buffer for this board
   u32 dma_tbl_size;            // number of valid buffer table entries
   u32 dma_tbl_page_size;       // size of each buffer table entry
@@ -174,7 +174,7 @@ typedef struct BOARD_REC {
 #define	EXT_BNC_THRESH_ZERO	 0x00000800
 #define	EXT_BNC_THRESH_2_5V	 0x00000000
 
-//          data acquistion base clock source
+//          data acquisition base clock source
 #define	CLK_MASK	     0x00003000
 
 #define ALL_EN   (CH0_EN | CH1_EN | CH2_EN | CH3_EN)
@@ -276,7 +276,7 @@ typedef struct DIO_CHANNEL_REC {
 
 
 /* I2C Registers */
-/* Analog Front end cicuitry is controlled by I2C-Interface 
+/* Analog Front end circuitry is controlled by I2C-Interface 
  * The addresses below are the I2C addresses of the three I2C devices 
  * on the board
  * */
@@ -393,7 +393,7 @@ typedef struct DIO_CHANNEL_REC {
                                   //    0x7F          256
                                             
 /* DAQ ATRIG LOW Register */  
-#define THRESH_L0     0x1    // THRESH_L(11:0) load the low threshold value for analog trigerring
+#define THRESH_L0     0x1    // THRESH_L(11:0) load the low threshold value for analog triggering
 #define THRESH_L1     0x2         
 #define THRESH_L2     0x4         
 #define THRESH_L3     0x8         
@@ -410,7 +410,7 @@ typedef struct DIO_CHANNEL_REC {
 #define XAGATE_SRC    0X8000    // External AGATE Source Select 0 =>A/D Pacer Gate Pin 1=> Trig/Ext Clk BNC source.
 
 /* DAQ ATRIG HIGH Register */
-#define THRESH_H0     0x1       // THRESH_H(11:0) To load the high threshold value for analog trigerring.
+#define THRESH_H0     0x1       // THRESH_H(11:0) To load the high threshold value for analog triggering.
 #define THRESH_H1     0x2 
 #define THRESH_H2     0x4 
 #define THRESH_H3     0x8 

@@ -522,7 +522,7 @@ void usbReset_USB1208LS(hid_device *hid)
   PMD_SendOutputReport(hid, (uint8_t*) &report, sizeof(report));
 }
 
-/* configure external triger */
+/* configure external trigger */
 void usbSetTrigger_USB1208LS(hid_device *hid, uint8_t type, uint8_t chan)
 {
   struct report_t {

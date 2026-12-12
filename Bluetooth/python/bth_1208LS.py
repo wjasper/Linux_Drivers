@@ -192,7 +192,7 @@ class BTH_1208LS(mccBluetoothDevice):
   def BuildGainTable_DE(self):
     """
     Builds a lookup table of differential mode calibration
-    coefficents to translate values into voltages: The calibration
+    coefficients to translate values into voltages: The calibration
     coefficients are stored in onboard FLASH memory on the device in
     IEEE-754 4-byte floating point values.
 
@@ -209,7 +209,7 @@ class BTH_1208LS(mccBluetoothDevice):
   def BuildGainTable_SE(self):
     """
     Builds a lookup table of differential mode calibration
-    coefficents to translate values into voltages: The calibration
+    coefficients to translate values into voltages: The calibration
     coefficients are stored in onboard FLASH memory on the device in
     IEEE-754 4-byte floating point values.
 
@@ -289,7 +289,7 @@ class BTH_1208LS(mccBluetoothDevice):
   def DIn(self):
     """
     This command reads the current state of the DIO pins.  A 0 in a
-    bit position indicates the correspoing pin is reading a low
+    bit position indicates the corresponding pin is reading a low
     state, and a 1 indicates a high state.
     """
     
@@ -878,7 +878,7 @@ class BTH_1208LS(mccBluetoothDevice):
     """  
     This command writes the analog input range configuration for
     AInScan in differential mode.  This command will result in an
-    error respone if an AIn scan is currently running.
+    error response if an AIn scan is currently running.
 
         ranges: 4 channel ranges, each byte corresponds to an input channel.
                 These values are ignored in single ended mode (only 1 range available).
@@ -1453,7 +1453,7 @@ class BTH_1208LS(mccBluetoothDevice):
 
   def BlinkLED(self, count=1):
     """
-    This comman will blink the device power LED "count" times.
+    This command will blink the device power LED "count" times.
     """
 
     dataCount = 1
@@ -1688,7 +1688,7 @@ class BTH_1208LS(mccBluetoothDevice):
 
   def FirmwareVersion(self):
     """
-    This command reads the firmware version.  The version consistes of
+    This command reads the firmware version.  The version consists of
     16 bits in hexadecimal BCD notation, i.e. version 2.15 would be
     0x0215.
     """
@@ -1735,7 +1735,7 @@ class BTH_1208LS(mccBluetoothDevice):
 
   def RadioFirmwareVersion(self):
     """
-    This command reads the radio firmware version.  The version consistes of
+    This command reads the radio firmware version.  The version consists of
     16 bits in hexadecimal BCD notation, i.e. version 6.15 would be
     0x0615.
     """

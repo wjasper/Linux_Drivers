@@ -81,7 +81,7 @@
 typedef struct BOARD_REC {
   u32 pci_control_reg; /* BADR1 + 0x4c                */
   int IRQComplete;     /* 1 = IRQ Complete            */
-  int  irq;            /* IRQ inturrepts              */
+  int  irq;            /* IRQ interrupts              */
   u16 base1;           /* Base1 address of DIO board  */
   u16 base2;           /* Base2 address of DIO board  */
   u8 dio24H_reg;       /* status register             */
@@ -109,7 +109,7 @@ typedef struct CHANNEL_REC {
 #define INTSEL   0x100     /* Interrupt Edge/Level Select:
 			      0 = level-sensitive (default), 1 = edge-sensitive               */
 #define INTCLR   0x400     /* Clears the INT selected interrupt status
-			      0 = no effect,  1 = clear the INT interupt                      */
+			      0 = no effect,  1 = clear the INT interrupt                      */
 
 /*************************************************************************
  * PCI 9050 Interrupt Status/Control BADR1+0x50

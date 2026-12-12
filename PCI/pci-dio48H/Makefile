@@ -2,7 +2,7 @@
 #	
 #	Makefile for building:
 #
-#		pci-dio48H.o:  PCI-DIO48H adapater Linux loadable module.
+#		pci-dio48H.o:  PCI-DIO48H adapter Linux loadable module.
 #		test-dio48H:   Program to test dio48H module
 #
 #               Copyright (C) September 7, 1999

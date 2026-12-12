@@ -482,7 +482,7 @@ int usbReset_miniLAB1008(hid_device* hid)
   return PMD_SendOutputReport(hid, cmd, sizeof(cmd));
 }
 
-/* configure external triger */
+/* configure external trigger */
 void usbSetTrigger_miniLAB1008(hid_device* hid, uint8_t type, uint8_t chan)
 {
   uint8_t cmd[8];

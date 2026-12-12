@@ -28,7 +28,7 @@ def toContinue():
     return False
 
 def main():
-  # initalize the class
+  # initialize the class
   try:
     bth1208LS = bth_1208LS()
     print("BTH-1208LS device found.\n")

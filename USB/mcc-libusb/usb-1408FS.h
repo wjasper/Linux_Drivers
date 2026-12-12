@@ -58,7 +58,7 @@ extern "C" {
 #define AIN_TRANSFER_MODE 0x2  // 1 = Immediate Transfer mode  0 = block transfer mode
 #define AIN_TRIGGER       0x4  // 1 = Use External Trigger
 #define AIN_DEBUG         0x8  // 1 = debug mode.
-#define AIN_GAIN_QUEUE    0x10 // 1 = Use Channel Gain Queue, 0 = Use channnel parameters
+#define AIN_GAIN_QUEUE    0x10 // 1 = Use Channel Gain Queue, 0 = Use channel parameters
 
 
 typedef struct t_getAllValues {

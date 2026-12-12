@@ -151,7 +151,7 @@ typedef struct DIO_CHANNEL_REC {
 } DIO_ChanRec;
 
 
-/* Data that is board realted */
+/* Data that is board related */
 typedef struct BOARD_REC {
   struct pci_dev *pdev;      // pointer to pci device struct
   u32 base0;                 // Base0 address of ADC board
@@ -163,7 +163,7 @@ typedef struct BOARD_REC {
   u16 nSpare1;               // BADR1+2  ADC Mux/Control
   u16 nSpare2;               // BADR1+4  ADC trigger
   u16 nSpare3;               // BADR1+8  DAC control
-  int  irq;                  // IRQ inturrepts
+  int  irq;                  // IRQ interrupts
   int  busyRead;             // busy = TRUE, free = FALSE
   int  WordsToRead;          // Words left to read in the DAQ
   struct file *nonBlockFile; //  when we do non-blocking input,
@@ -175,7 +175,7 @@ typedef struct BOARD_REC {
   u16 ADC_ctr1;              // MSB of estimated ADC "freq"
   u16 ADC_ctr2;              // LSB of estimated ADC "freq"
   dma_addr_t buf_bus_addr;   // bus address of the DMA buffer for this board
-  u16 *buf_virt_addr;        // virtual kernal (cpu) address of dma buffer
+  u16 *buf_virt_addr;        // virtual kernel (cpu) address of dma buffer
   u16 *ADC_KernBuffPtr;      // pointer into the data buffer array
   u32 buf_phy_size;          // size in bytes of the buffer for this board
   int PreTrigMode;           // True = 1, False = 0
@@ -299,7 +299,7 @@ typedef struct BOARD_REC {
 /***************************************************************
  PCI-DAS1000 non-volatile RAM organization
  This table stores the address offsets for the various 
- calibration coeffecients
+ calibration coefficients
 ***************************************************************/
 #define ADC_BIP10V_COEFF      0x0bc
 #define ADC_BIP1V_COEFF       0x0bf

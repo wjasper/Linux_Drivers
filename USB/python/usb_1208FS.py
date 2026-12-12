@@ -37,7 +37,7 @@ class usb_1208FS(mccUSB):
 
   # Status Bits
   SYNC               = 0x1  # 0 = Sync slave,             1 = Sync master
-  EXT_TRIG_EDGE      = 0x2  # 0 = trigger falleng edge,   1 = trigger rising edge
+  EXT_TRIG_EDGE      = 0x2  # 0 = trigger falling edge,   1 = trigger rising edge
   GATED_SYNC         = 0x4  # 0 = normal sync(slave mode) 1 = gated sync  
   UPDATE_MODE        = 0x8  # 1 = program memory update mode
 
@@ -46,7 +46,7 @@ class usb_1208FS(mccUSB):
   AIN_TRANSFER_MODE  = 0x2  # 1 = Immediate Transfer mode  0 = block transfer mode
   AIN_TRIGGER        = 0x4  # 1 = Use External Trigger
   AIN_DEBUG          = 0x8  # 1 = debug mode.
-  AIN_GAIN_QUEUE     = 0x10 # 1 = Use Channel Gain Queue, 0 = Use channnel parameters
+  AIN_GAIN_QUEUE     = 0x10 # 1 = Use Channel Gain Queue, 0 = Use channel parameters
   AIN_RETRIGGER      = 0x20 # 1 = retrigger mode, 0 = normal trigger
 
   #Option values for AOutScan
@@ -87,7 +87,7 @@ class usb_1208FS(mccUSB):
   BLINK_LED        = 0x40   # Causes LED to blink
   RESET            = 0x41   # Reset USB interface
   SET_TRIGGER      = 0x42   # Configure external trigger
-  SET_SYNC         = 0x43   # Configure sync input/ouput
+  SET_SYNC         = 0x43   # Configure sync input/output
   GET_STATUS       = 0x44   # Retrieve device status
   SET_CAL          = 0x45   # Set CAL output
   GET_ALL          = 0x46   # Retrieve all analog and digital input values
@@ -248,7 +248,7 @@ class usb_1208FS(mccUSB):
     The timer will be reset and provide an internal interrupt with its
     value equals timer_preload.  This allows for a lowest rate of
     0.596 Hz (1:256 prescale, preload = 0xFFFF).  It is preferable to
-    keep the prescaler to the lowest value that will achive the
+    keep the prescaler to the lowest value that will archive the
     desired rate.
 
               preload = (10 MHz / (frequency * prescaler)) - 1
@@ -447,7 +447,7 @@ class usb_1208FS(mccUSB):
     
     The data will be sent in packets untilizing the interrupt out
     endpoint on interface 1.  The endpoint allows for 64 bytes of
-    data to be sent every millisecond, so the theroretical limit is:
+    data to be sent every millisecond, so the theoretical limit is:
     
        64 bytes/ms = 32,000 S/s
     
@@ -476,7 +476,7 @@ class usb_1208FS(mccUSB):
     the scan.
     
      lowchannel: the first channel of the scan [0-1]
-     hichannel:  the last chanel of the scan [0-1]
+     hichannel:  the last channel of the scan [0-1]
      count:      the number of scans to perform
      frequency:  output frequency in Hz.
      options:    bit 0:   1 = single execution, 0 = continuous execution
@@ -622,10 +622,10 @@ class usb_1208FS(mccUSB):
 
   def MemRead(self, address, count):
     """
-    This command reads data from the configuration memeory (EEPROM).
+    This command reads data from the configuration memory (EEPROM).
     All of the memory may be read
     
-     address: the start addess for the read
+     address: the start address for the read
      count:   the number of byes to read (62 max)
     """
 
@@ -744,13 +744,13 @@ class usb_1208FS(mccUSB):
     kHz) This may also be used with an external trigger; the
     external trigger signal should be brought to the master device,
     and all devices will begin sampling when the master is
-    triggered.  If a device is configred as a slave, it will not
+    triggered.  If a device is configured as a slave, it will not
     acquire data when given an AInScan ommand until it detects a
     pulse on the sync input.  If configured as a slave with a
     continuous clock, an additional sync pulse is required to set up
     the AInScan.  If configured as a slave with a gated clock, the
     additional sync pulse is not required.  However, if a sync pulse
-    is receied while the AInScan setup is being performed by the
+    is received while the AInScan setup is being performed by the
     device, improper operation may result.  this is intennded for
     use when synchronizing with another USB-1208FS, where the sync
     signal will not be present until the master device has been
@@ -774,7 +774,7 @@ class usb_1208FS(mccUSB):
 
   def Status(self):
     """
-    This command retrives the status of the device
+    This command retrieves the status of the device
      Bit 0: 0 = Sync slave,               1 = sync master
      Bit 1: 0 = Trigger falling edge,     1 = trigger rising edge
      Bit 2: 0 = Normal sync (slave mode)  1 = gated sync
@@ -904,7 +904,7 @@ class usb_1208FS(mccUSB):
   def WriteSerial(self, serial):
     """
     This command sends a new serial number to the device.  The serial number consists
-    of 8 bytes, typically ASCII numberic or hexadecimal digits (i.e. "00000001").
+    of 8 bytes, typically ASCII numeric or hexadecimal digits (i.e. "00000001").
     Note: The new serial number will be programmed but not used until hardware reset.
     """
     request_type = libusb1.LIBUSB_ENDPOINT_OUT | \

@@ -749,7 +749,7 @@ static int TrigRead(ADC_ChanRec *chanRec, BoardRec* boardRecPtr, struct file *re
   #endif
 
   /* Prepare global data for parameterless interrupt handler */
-  boardRecPtr->ADC_CurrChan = chanRec;                             /* pass chanel number to global */
+  boardRecPtr->ADC_CurrChan = chanRec;                             /* pass channel number to global */
   boardRecPtr->ADC_KernBuffPtr = boardRecPtr->buf_virt_addr;       /* same with KernBuff           */
   boardRecPtr->wordsToRead = chanRec->count;
 
@@ -790,7 +790,7 @@ static void LoadCounter0( u32 value, u16 base2 )
       printk("LoadCounter0: load value %#lx into Counter 0.\n", (unsigned long) value);
   #endif
 
-  /* the mode is in the thrid byte */
+  /* the mode is in the third byte */
   mask = 0xff & (value >> 16);
   mask += C0+LSBFIRST;
   outb_p(mask, COUNTER_CONTROL); 
@@ -819,7 +819,7 @@ static void LoadCounter1( u32 value, u16 base2 )
       printk("LoadCounter0: load value %#lx into Counter 0.\n", (unsigned long) value);
   #endif
 
-  /* the mode is in the thrid byte */
+  /* the mode is in the third byte */
   mask = 0xff & (value >> 16);
   mask += C1+LSBFIRST;
   outb_p(mask, COUNTER_CONTROL); 
@@ -848,7 +848,7 @@ static void LoadCounter2( u32 value, u16 base2 )
       printk("LoadCounter0: load value %#lx into Counter 0.\n", (unsigned long) value);
   #endif
 
-  /* the mode is in the thrid byte */
+  /* the mode is in the third byte */
   mask = 0xff & (value >> 16);
   mask += C2+LSBFIRST;
   outb_p(mask, COUNTER_CONTROL); 

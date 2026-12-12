@@ -29,7 +29,7 @@ def toContinue():
     return False
 
 def main():
-  # initalize the class
+  # initialize the class
   try:
     ctr = usb_ctr08()
     print("USB-CTR08 device found.")

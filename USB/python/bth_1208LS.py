@@ -182,7 +182,7 @@ class bth_1208LS(mccUSB):
   def BuildGainTable_DE(self):
     """
     Builds a lookup table of differential mode calibration
-    coefficents to translate values into voltages: The calibration
+    coefficients to translate values into voltages: The calibration
     coefficients are stored in onboard FLASH memory on the device in
     IEEE-754 4-byte floating point values.
 
@@ -199,7 +199,7 @@ class bth_1208LS(mccUSB):
   def BuildGainTable_SE(self):
     """
     Builds a lookup table of single ended multiplexed calibration
-    coefficents to translate values into voltages: The calibration
+    coefficients to translate values into voltages: The calibration
     coefficients are stored in onboard FLASH memory on the device in
     IEEE-754 4-byte floating point values.
 
@@ -292,7 +292,7 @@ class bth_1208LS(mccUSB):
   def DOut(self, value):
     """
     This command writes the DIO output latch values.  The factory
-    power on default is all 1 (pins are floting).  Since the outputs
+    power on default is all 1 (pins are floating).  Since the outputs
     are open drain, writing a 0 turns on the low side transistor and
     drives a 0 to the port pin and writing a 1 turns off the
     transistor and allows the pin to float.  The bits are mapped to
@@ -308,7 +308,7 @@ class bth_1208LS(mccUSB):
   def DOutR(self):
     """
     This command reads the DIO output latch values.  The factory
-    power on default is all 1 (pins are floting).  Since the outputs
+    power on default is all 1 (pins are floating).  Since the outputs
     are open drain, writing a 0 turns on the low side transistor and
     drives a 0 to the port pin and writing a 1 turns off the
     transistor and allows the pin to float.  The bits are mapped to

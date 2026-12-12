@@ -23,7 +23,7 @@
  *
  *   Documentation:
  *       Register Map for the PCI-DDA0x/12 Series
- *       Document revison 1, June 2005
+ *       Document revision 1, June 2005
  *       (508) 946-5100  www.mccdaq.com
  *       
  *       PLX Technology

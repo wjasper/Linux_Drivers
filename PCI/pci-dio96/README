@@ -92,7 +92,7 @@ Building and installing the driver:
 6. Copy the file 61-mcc.rules to /etc/udev/rules.d,
    (or 60-mcc.rules for the older 2.6 kernel).
 
-   or inlcude the following rule:
+   or include the following rule:
 
 #Enable non-root access to pci devices
 SUBSYSTEM=="dio96", KERNEL=="dio[0-9]_*",    NAME="dio96/%k", MODE="666"
@@ -168,10 +168,10 @@ The following ioctl() functions have been implemented:
    all output.
 
 3. ioctl(fd, INTERRUPT_ENABLE, NULL);
-   Enable interrutps.
+   Enable interrupts.
 
 4. ioctl(fd, INTERRUPT_DISABLE, NULL);
-   Disable interrutps.
+   Disable interrupts.
 
 5. ioctl(fd, INTERRUPT_POLARITY, polarity);
      Sets the interrupt polarity on the board

@@ -70,7 +70,7 @@ static int wMaxPacketSize;  // will be the same for all devices of this type so
 void usbBuildGainTable_USB2020(libusb_device_handle *udev, Calibration_AIN table[NCHAN_2020][NGAINS_2020])
 {
   /* 
-     Builds a lookup table of calibration coefficents to translate values into voltages:
+     Builds a lookup table of calibration coefficients to translate values into voltages:
        voltage = value*table[chan#][gain#].slope + table[chan#][gain#].offset
      only needed for fast lookup.
      Stored as IEEE-754 4-byte floating point values.
@@ -302,7 +302,7 @@ void usbAInScanStart_USB2020(libusb_device_handle *udev, usbDevice2020 *usb2020)
        lowchannel sample n: lowchannel + 1 sample n: ... :hichannel sample n
 
      The scan will not begin until the AInScanStart command is sent (and
-     any trigger conditiions are met.)  Data will be sent until reaching
+     any trigger conditions are met.)  Data will be sent until reaching
      the specified count or an AInScanStop command is sent.
 
      The packet_size parameter is used for low sampling rates to avoid
@@ -324,7 +324,7 @@ void usbAInScanStart_USB2020(libusb_device_handle *udev, usbDevice2020 *usb2020)
 
   struct AInScan_t {
     uint32_t count;        // The total number of scans to perform (0 for continuous scan)
-    uint32_t retrig_count; // The numer of scans to perform for each trigger in retrigger mode.
+    uint32_t retrig_count; // The number of scans to perform for each trigger in retrigger mode.
     uint32_t pacer_period; // The pacer timer period value. (0 for AI_CLK_IN).
     uint8_t packet_size;   // Number of samples - 1 to transfer at a time. 
     uint8_t options;       /* bit 0:  Reserved
@@ -414,7 +414,7 @@ int usbAInScanRead_USB2020(libusb_device_handle *udev, usbDevice2020 *usb2020, u
 {
   /*
     Bulk transactions will be considered complete when a packet is sent
-    that is less than the max packet size.  If an integer muliple of the
+    that is less than the max packet size.  If an integer multiple of the
     max packet size of data is to be sent during a transaction, an empty
     packet must be sent to indicate the end of the transaction.
   */

@@ -85,7 +85,7 @@ Building and installing the driver:
 6. Copy the file 61-mcc.rules to /etc/udev/rules.d,
    (or 60-mcc.rules for the older 2.6 kernel).
 
-   or inlcude the following rules:
+   or include the following rules:
 
 #Enable non-root access to pci devices
 SUBSYSTEM=="das4020-12", KERNEL=="ad[0-9]_[0-4]", NAME="das4020-12/%k", MODE="666"
@@ -238,7 +238,7 @@ when "count" conversions are completed.
 ****************************************************************************
 
 Non-blocking read has recently been implemented (DMA only) with the
-O_NONBLOCK flag. Use read(...) once to initate a request (will always
+O_NONBLOCK flag. Use read(...) once to initiate a request (will always
 return error EAGAIN). Then you can use poll()/select() to wait until
 the transfer finishes and use read(...) a second time to complete the
 request. You could also busyloop on read(...) until it stops returning

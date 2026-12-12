@@ -49,7 +49,7 @@ extern "C" {
 #define INIT_RADIO             (0x45) // Reset radio to default settings
 #define BLUETOOTH_PIN          (0x46) // Read/write Bluetooth PIN
 #define BATTERY_VOLTAGE        (0x47) // Read battery voltage
-#define SERIAL                 (0x48) // Read/srite serial number
+#define SERIAL                 (0x48) // Read/write serial number
 #define RADIO_FIRMWARE_VERSION (0x49) // Read radio firmware version
 #define DFU                    (0x50) // Enter device firmware upgrade mode
 

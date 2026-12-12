@@ -125,7 +125,7 @@ USB-202, USB-204, USB-205, USB-1608G, USB-1608GX, USB-1608GX-2AO, USB-1808, USB-
 
 3. Q: The newer Makefiles don't work under 2.6.X kernel.  
    A: If the driver is not compiling, chances are you forgot to include the
-      kernel-include pacakge for your disribution.  They go by different names depending
+      kernel-include package for your distribution.  They go by different names depending
       upon your distribution, but a good place to look is in /lib/modules/`uname -r`/build/include.
       This directory should not be empty.
 
@@ -142,7 +142,7 @@ USB-202, USB-204, USB-205, USB-1608G, USB-1608GX, USB-1608GX-2AO, USB-1808, USB-
            if the boards are not installed.  
 
     Under the new 2.6 improved drivers, the modules should autoload if
-    you have pci-coldplug installed.  After typeing
+    you have pci-coldplug installed.  After typing
 
     ```bash
     $ make
@@ -163,10 +163,10 @@ USB-202, USB-204, USB-205, USB-1608G, USB-1608GX, USB-1608GX-2AO, USB-1808, USB-
       ```
 
 6. Q: The driver loads, but the test program does not run correctly.  
-   A: Type "dmesg" as see if there is a message at the end about the driver
+   A: Type "dmesg" to see if there is a message at the end about the driver
       loading correctly. If the driver loaded correctly, but you are not getting
       what you think is the correct answer, check the cable (either it is loose or
-      you put in in backwards), or your wiring.  It is possible that the board is bad
+      you put it in backwards), or your wiring.  It is possible that the board is bad
       (See Question 4).
 
 7.  Q: How do I access the drivers as a non-root user.  
@@ -186,7 +186,7 @@ USB-202, USB-204, USB-205, USB-1608G, USB-1608GX, USB-1608GX-2AO, USB-1808, USB-
 
 8. Q: Under Ubuntu, the drivers compile correctly, but do not load.  I can not run the test-pci* program.  
    A: Recent versions of Ubuntu are now shipping with the COMEDI drivers.  These are a set of
-      data acquistion drivers for a variety of boards that conflict with my drivers.  The drivers
+      data acquisition drivers for a variety of boards that conflict with my drivers.  The drivers
       in question may look like cb_* or 8255_pci.  Type lsmod -vv | grep cb  or lspci -vv to 
       see the names of the driver associated with your board.  Then go to /etc/modprobe.d/blacklist.conf
       and add the line
@@ -202,7 +202,7 @@ USB-202, USB-204, USB-205, USB-1608G, USB-1608GX, USB-1608GX-2AO, USB-1808, USB-
       $ depmod -a 
      ```
      
-     and reboot.  After reboot, use lsmod is see if the drivers are gone. If not, seach the web blacklisting
+     and reboot.  After reboot, use lsmod to see if the drivers are gone. If not, search the web for blacklisting
      kernel modules.
 
 9. Q: Under Raspbian on the Raspberry Pi, I can not run the test program except as root.  

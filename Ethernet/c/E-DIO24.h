@@ -37,7 +37,7 @@ extern "C" {
 #define CMD_COUNTER_R        (0x30)  // Read event counter
 #define CMD_COUNTER_W        (0x31)  // Reset event counter
 // Memory Commands
-#define CMD_CONF_MEM_R       (0x40)  // Read configuration memeory
+#define CMD_CONF_MEM_R       (0x40)  // Read configuration memory
 #define CMD_CONF_MEM_W       (0x41)  // Write configuration memory
 #define CMD_USR_MEM_R        (0x42)  // Read user memory  
 #define CMD_USR_MEM_W        (0x43)  // Write user memory

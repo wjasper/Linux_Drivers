@@ -94,7 +94,7 @@ void readFile(int fd, file_header header)
   int channels[8];
   int nchan = 0;       // number of channels
   int log_CJC = 0;     // 1 = true, 0 = false;
-  int timestamp = 0;   // 1 = ture, 0 = false;
+  int timestamp = 0;   // 1 = true, 0 = false;
   int second;
   int minute;
   int hour;

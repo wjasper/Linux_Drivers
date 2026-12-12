@@ -280,7 +280,7 @@ int usbInScanRead_USBDIO32HS(libusb_device_handle *udev, int count, uint16_t *da
 {
   char value[64];
   int ret = -1;
-  int nbytes = 2*count;    // nuber of bytes to read;
+  int nbytes = 2*count;    // number of bytes to read;
   int transferred;
   uint8_t status;
   ret = libusb_bulk_transfer(udev, LIBUSB_ENDPOINT_IN|6, (unsigned char *) data, nbytes, &transferred, HS_DELAY);
@@ -326,7 +326,7 @@ void usbInScanClearFIFO_USBDIO32HS(libusb_device_handle *udev)
 
 void usbInScanBulkFlush_USBDIO32HS(libusb_device_handle *udev, uint8_t count)
 {
-  /* The command fluses the input Bulk pipe a number of times */
+  /* The command flushes the input Bulk pipe a number of times */
 
   uint8_t requesttype = (HOST_TO_DEVICE | VENDOR_TYPE | DEVICE_RECIPIENT);
   libusb_control_transfer(udev, requesttype, IN_BULK_FLUSH, count, 0x0, NULL, 0x0, HS_DELAY);
@@ -413,7 +413,7 @@ int usbOutScanWrite_USBDIO32HS(libusb_device_handle *udev, int count, uint16_t *
 {
   int transferred;
   int ret = -1;
-  int nbytes = 2*count;    // nuber of bytes to read;;
+  int nbytes = 2*count;    // number of bytes to read;;
 
   ret = libusb_bulk_transfer(udev, LIBUSB_ENDPOINT_OUT|2, (unsigned char *) data, nbytes, &transferred, HS_DELAY);
   if (ret < 0) {

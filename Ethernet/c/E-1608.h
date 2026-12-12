@@ -48,7 +48,7 @@ extern "C" {
 #define CMD_COUNTER_R        (0x30)  // Read event counter
 #define CMD_COUNTER_W        (0x31)  // Write event counter
 // Memory Commands
-#define CMD_CAL_MEM_R        (0x40)  // Read calibration memeory
+#define CMD_CAL_MEM_R        (0x40)  // Read calibration memory
 #define CMD_CAL_MEM_W        (0x41)  // Write calibration memory
 #define CMD_USR_MEM_R        (0x42)  // Read user memory  
 #define CMD_USR_MEM_W        (0x43)  // Write user memory
@@ -82,8 +82,8 @@ extern "C" {
 #define DF    8   // Differential
 
 #define NCHAN_AIN   8  // max number of ADC channels  (8 single ended, 4 differential)
-#define NCHAN_AOUT  2  // max nubmer of DAC chanels
-#define NGAINS      4  // max number of gain levles (+/- 10V, +/- 5V, +/- 2V, +/- 1V)
+#define NCHAN_AOUT  2  // max number of DAC channels
+#define NGAINS      4  // max number of gain levels (+/- 10V, +/- 5V, +/- 2V, +/- 1V)
 
 typedef struct Calibration_AIn_t {
   float slope;

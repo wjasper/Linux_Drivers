@@ -92,7 +92,7 @@ static int nBits(uint32_t num)
 void usbDIn_TC32(libusb_device_handle *udev, uint8_t value[2])
 {
   /* This command reads the current state of the digital input pins.
-     A 0 in a bit position indicates the corresponding pin is readig a
+     A 0 in a bit position indicates the corresponding pin is reading a
      low state, a 1 indicates a high state.
   */
   uint8_t requesttype = (DEVICE_TO_HOST | VENDOR_TYPE | DEVICE_RECIPIENT);
@@ -203,9 +203,9 @@ void usbTinMultiple_TC32(libusb_device_handle *udev, tc32_channel *cdev)
      to be specified with performing a read.
 
      The output arguments are used because the values in a setup
-     packet are not large engouh to store the channel masks.  The
+     packet are not large enough to store the channel masks.  The
      output arguments may be skipped and all channel values returned
-     if all_channels is set to 1 in the input argurmnets.
+     if all_channels is set to 1 in the input arguments.
 
      all_channels: 0 - use channel mask for the output arguments
                    1 - ignore output arguments and return values for all 64 channels
@@ -439,9 +439,9 @@ void usbAlarmConfigR_TC32(libusb_device_handle *udev, tc32_channel *cdev)
             00 - Alarm can only be set by valid temperature reading
             01 - An open thermocouple or common-mode voltage error will also set the alarm
             10 - Only an open thermocouple or common-mode voltage will set the alarm,
-                 termperature is ignored.
+                 temperature is ignored.
             11 - invalid.
-      bit 7: reserveed.
+      bit 7: reserved.
   */
 
   uint8_t requesttype = (DEVICE_TO_HOST | VENDOR_TYPE | DEVICE_RECIPIENT);

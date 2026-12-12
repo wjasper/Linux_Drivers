@@ -166,7 +166,7 @@ class usb_temp:
   BLINK_LED        = 0x40   # Causes LED to blink
   RESET            = 0x41   # Reset USB interface
   SET_TRIGGER      = 0x42   # Configure external trigger
-  SET_SYNC         = 0x43   # Configure sync input/ouput
+  SET_SYNC         = 0x43   # Configure sync input/output
   GET_STATUS       = 0x44   # Retrieve device status
   SET_ITEM         = 0x49   # Set a configuration item
   GET_ITEM         = 0x4A   # Get a configuration item
@@ -292,7 +292,7 @@ class usb_temp:
               
   def AInScan(self, start_chan, end_chan, units):
     '''
-    This command reads multile input channels and sends the readings
+    This command reads multiple input channels and sends the readings
       start_chan: the first channel to return (0-7)
       end_chan:   the last channel to return (0-7)
       units:      the units to use for the returned data
@@ -330,7 +330,7 @@ class usb_temp:
 
   def MemRead(self, address, micro_type, count):
     """
-    This command reads data from the configuration memeory (EEPROM).
+    This command reads data from the configuration memory (EEPROM).
     All memory may be read.
 
     The power-on values for adc_settings can be read from the EEPROM
@@ -388,7 +388,7 @@ class usb_temp:
       address: the start address to write (0x00-0xFF)
       micro_type:    0 = main microcontroller, 1 = isolated microcontroller
       count: the number of bytes to read (59 max)
-      data:  the data to be written (59 byts max for main micro, 59 bytes max for isolated micro.)
+      data:  the data to be written (59 bytes max for main micro, 59 bytes max for isolated micro.)
     """
 
     if (count > 59):

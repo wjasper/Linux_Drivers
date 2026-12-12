@@ -36,7 +36,7 @@ def main():
 
   # Open the device
   device[0].mccOpenDevice()
-  # initalize the class
+  # initialize the class
   etc = E_TC(device[0])
 
   etc.units = CELSIUS

@@ -56,7 +56,7 @@ int main (int argc, char **argv)
   int fd;       // file descriptor
   int ret;
   
-  uint8_t chan;    // begining channel number
+  uint8_t chan;    // beginning channel number
   uint8_t nchan;   // number of channels to scan
   int nbytes;   // number of bytes to read per scan
   float freq;   // sampling frequency [Hz]

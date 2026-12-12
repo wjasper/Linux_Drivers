@@ -41,7 +41,7 @@ static int nBits(uint32_t num)
 bool DIn_E_TC32(DeviceInfo_TC32 *device_info, uint8_t value[2])
 {
   /* This command reads the current state of the DIO pins.  A 0 in a
-     bit position indicates the correspoing pin is reading a low
+     bit position indicates the corresponding pin is reading a low
      state, and a 1 indicates a high state.
   */
 
@@ -953,7 +953,7 @@ bool AlarmConfigR_E_TC32(DeviceInfo_TC32 *device_info)
             00 - Alarm can only be set by valid temperature reading
             01 - An open thermocouple or common-mode voltage error will also set the alarm
             10 - Only an open thermocouple or common-mode voltage will set the alarm,
-                 termperature is ignored.
+                 temperature is ignored.
             11 - invalid.
       bit 7: reserved.
   */
@@ -1034,7 +1034,7 @@ bool AlarmConfigW_E_TC32(DeviceInfo_TC32 *device_info)
             00 - Alarm can only be set by valid temperature reading
             01 - An open thermocouple or common-mode voltage error will also set the alarm
             10 - Only an open thermocouple or common-mode voltage will set the alarm,
-                 termperature is ignored.
+                 temperature is ignored.
             11 - invalid.
       bit 7: reserved.
   */

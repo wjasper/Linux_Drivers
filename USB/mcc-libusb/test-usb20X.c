@@ -271,7 +271,7 @@ start:
 	usbAOut_USB20X(udev, channel, value);
         break;
       case 'r':
-	// with a reset, we need to reestabilsh communications with the device
+	// with a reset, we need to reestablish communications with the device
 	printf("Resetting USB20X.  Restarting in 5 seconds ...\n");
         usbReset_USB20X(udev);
 	cleanup_USB20X(udev);

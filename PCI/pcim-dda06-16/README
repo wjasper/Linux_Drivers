@@ -53,7 +53,7 @@ Building and installing the driver:
 
 5. Copy the file 61-mcc.rules to /etc/udev/rules.d,
  
-   or inlcude the following rule:
+   or include the following rule:
 
 #Enable non-root access to pcim devices
 SUBSYSTEM=="dda06-16", KERNEL=="da[0-9]_[0-7]", NAME="dda06-16/%k", MODE="666"

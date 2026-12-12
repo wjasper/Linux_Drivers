@@ -39,7 +39,7 @@ TRIGGER_LOW        = (0x4 << 2)
 NMODE              = 2    # total number of modes
 SE                 = 0    # Single ended mode
 DF                 = 8    # Differential mode
-NCHAN_AIN          = 8    # max number of ADC channles (8 single ended, 4 differential)
+NCHAN_AIN          = 8    # max number of ADC channels (8 single ended, 4 differential)
 NCHAN_AOUT         = 2    # max number of DAC channels
 NGAINS             = 4    # max number of gain levels (+/- 10V, +/- 5V, +/- 2V, +/- 1V)
 
@@ -138,7 +138,7 @@ class E_1608:
 
   # Memory Command
   CMD_CAL_MEMORY_R      = 0x40  # Read calibration memory
-  CMD_CAL_MEMORY_W      = 0x41  # Write calibraion memory
+  CMD_CAL_MEMORY_W      = 0x41  # Write calibration memory
   CMD_USER_MEMORY_R     = 0x42  # Read user memory
   CMD_USER_MEMORY_W     = 0x43  # Write user memory
   CMD_SETTINGS_MEMORY_R = 0x44  # Read settings memory
@@ -347,7 +347,7 @@ class E_1608:
     """
     This command reads the DIO configuration value.  A 1 in a bit
     position indicates the corresponding pin is set to an input, a 0
-    indicates it is set to an output.  The power on devault is all 1 (input)
+    indicates it is set to an output.  The power on default is all 1 (input)
     """
     
     dataCount = 0
@@ -515,7 +515,7 @@ class E_1608:
     The pacer rate is set by an internal 32-bit timer running at a
     base rate of 80 MHz.  The timer is controlled by pacer_period.
     This value is the period of the scan and the A/D is clocked at
-    this rate.  A pulse will be ouput at the AICKO pin at every
+    this rate.  A pulse will be output at the AICKO pin at every
     pacer_period interval.  The equation for calculating
     tracer_period is:
   
@@ -523,7 +523,7 @@ class E_1608:
   
     If pacer_period is set to 0, the device does not generate an A/D
     clock.  It uses the AICKI pin as an input and the user must
-    provice the pacer source.  The A/D acquires data on every rising
+    provide the pacer source.  The A/D acquires data on every rising
     edge of the pacer clock: the maximum allowable input frequency is
     250 kHz.
   
@@ -550,7 +550,7 @@ class E_1608:
   
     The external trigger may be used to start the scan.  If enabled,
     the device will wait until the appropriate trigger condition is
-    detected then betgin sampling data at the specified rate.  No
+    detected then begin sampling data at the specified rate.  No
     data will be available until the trigger is detected.
    
        count:      The total number of scans to acquire, 0 for continuous scan
@@ -1115,7 +1115,7 @@ class E_1608:
     """
     This command causes the device to reset and enter the bootloader
     for a firmware upgrade.  It erases a portion of the program memory so
-    the device must have firmware downloaded through the bootloder before
+    the device must have firmware downloaded through the bootloader before
     it can be used again.
     """
     
@@ -1318,7 +1318,7 @@ class E_1608:
     enable writes to the cal memory, first write the unlock code
     0xAA55 to address 0x200.  Writes to the entire memory range are
     then possible.  Write any other value to address 0x200 to lock
-    the mamory after writing.  The amount of data to be written is
+    the memory after writing.  The amount of data to be written is
     inferred from the frame count -2.
     """
 
@@ -1653,13 +1653,13 @@ class E_1608:
     code and 0x1FC00000 - 0x1FC01FFF for C startup code and
     interrupts.  Writes outside these ranges are ignored.  The
     bootloader memory is write protected and must be unlocked in
-    order to write the memory.  The unlock proceedure is to write the
+    order to write the memory.  The unlock procedure is to write the
     unlock code 0xAA55 to address 0xFFFFFFFE.  Writes to the entire
     memory range are then possible.  Write any other value to address
     0xFFFFFFFE to lock the memory after writing.
     
     The FLASH memory must be erased prior to programming.  A bulk
-    erase is perfomred by writing 0xAA55 to address 0x80000000 after
+    erase is performed by writing 0xAA55 to address 0x80000000 after
     unlocking the memory for write.  The bulk erase will require
     approximately 150ms to complete.  Once the erase is complete, the
     memory may be written; however, the device will not be able to
@@ -1667,9 +1667,9 @@ class E_1608:
     reset until the bootloader is completely written and verified
     using BootloaderMemory_R().
     
-    The writes are perfomred on 4-byte boundaries internally and it is
+    The writes are performed on 4-byte boundaries internally and it is
     recommended that the output data be sent in the same manner.  The
-    amount of data to be written is inferred frolm the frame 
+    amount of data to be written is inferred from the frame 
     count-2.
     """
 
@@ -1757,7 +1757,7 @@ class E_1608:
     Gets the MAC address
     """
 
-    # get lowest thress byes of MAC address
+    # get lowest three byes of MAC address
     address = 0x1fd
     value =  self.CalMemory_R(address, 3)
     self.device.MAC = ((0x00802f) << 24) + (value[0]<<16) + (value[1]<<8) + value[2]

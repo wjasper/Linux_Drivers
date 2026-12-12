@@ -37,7 +37,7 @@ def main():
   # Open the device
   device[0].mccOpenDevice()
 
-  # initalize the class
+  # initialize the class
   e1608 = E_1608(device[0])
 
   # print out the calibration tables

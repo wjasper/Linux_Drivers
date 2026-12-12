@@ -30,7 +30,7 @@ def toContinue():
     return False
 
 def main():
-  # initalize the class
+  # initialize the class
   try:
     usb2020 = usb_2020()
     print("USB-2020 device found.")
@@ -169,7 +169,7 @@ def main():
       print("Hit any key to exit")
       frequency = float(input("Enter desired sampling frequency (greater than 1000): "))
       usb2020.AInScanStop()
-      nScans = 0  # for conitnuous mode
+      nScans = 0  # for continuous mode
       nChan = 2   # 2 channels
       gain = usb2020.BP_10V
       for channel in range(nChan):

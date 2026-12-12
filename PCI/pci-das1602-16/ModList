@@ -6,7 +6,7 @@
 
 08-12-2009/15:00  --wjj--
   added sub version numbers for 2.6.X for kernel releases in a2dc.c
-  modfied device_create to add extra argument
+  modified device_create to add extra argument
 
 08-27-2007/11:00 --wjj--
   -Let kernel dynamically select major number

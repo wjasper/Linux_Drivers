@@ -78,7 +78,7 @@ class usb_2001TC(mccUSB):
   def sendStringRequest(self, message):
     """
     This command reads/writes the string message components of the
-    device.  The device stores the various comonents and parameters to
+    device.  The device stores the various components and parameters to
     provide read back.
     """
     request_type = (HOST_TO_DEVICE | VENDOR_TYPE | DEVICE_RECIPIENT)

@@ -2,7 +2,7 @@
 #	
 #	Makefile for building:
 #
-#		pci-dio24.o:  PCI-DIO24 adapater Linux loadable module.
+#		pci-dio24.o:  PCI-DIO24 adapter Linux loadable module.
 #		test-dio24:   Program to test dio24 module
 #
 #               Copyright (C) 2004 - 2015

@@ -91,7 +91,7 @@ Building and installing the driver:
    (or 60-mcc.rules for the older 2.6 kernel).  These files can be found
    at the top of the repository
 
-   or inlcude the following rule:
+   or include the following rule:
 
 #Enable non-root access to pci devices
 SUBSYSTEM=="dio96H", KERNEL=="dio[0-9]_*",    NAME="dio96H/%k", MODE="666"
@@ -148,7 +148,7 @@ so
 
 	ls -l /dev/dio96H
  
-to list all the devie nodes.  The dio96 has 4 sets of ports [0-3],
+to list all the device nodes.  The dio96 has 4 sets of ports [0-3],
 and each set has 3 ports A, B, and C.  See the documentaion on the 8255.
 
 

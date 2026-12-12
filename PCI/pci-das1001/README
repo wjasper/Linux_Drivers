@@ -90,7 +90,7 @@ Note:   The driver tries to install itself in /lib/modules/`uname -r`/kernel/dri
 6. Copy the file 61-mcc.rules to /etc/udev/rules.d,
    (or 60-mcc.rules for the older 2.6 kernel).
 
-   or inlcude the following rules:
+   or include the following rules:
 
 #Enable non-root access to pci devices
 SUBSYSTEM=="das1001", KERNEL=="ad[0-5]_*",     NAME="das1001/%k", MODE="666"
@@ -199,7 +199,7 @@ NOTE:  Each device has a pair of (hex) numbers at the end.  The first number ref
        fd = open("/dev/das1001/ad0_0", ADC_SOFT_CONVERT)
 
        the fd would refer to physical channel 0.
-       However, after the device is open, you can map any contigous range of physical
+       However, after the device is open, you can map any contiguous range of physical
        channels to a virtual channel.  For example, if you wanted to sample on
        physical A/D channels 0-3:
 
@@ -302,7 +302,7 @@ The following ioctl() functions have been implemented:
 14. ioctl(fd, ADC_BURST_MODE, True/False);
     True = Enable Burst Mode
     Channel-to-channel skew is the result of multiplexing the A/D inputs
-    and is defined as the time between consecutive samples.  For examle,
+    and is defined as the time between consecutive samples.  For example,
     if four channels are sampled at a rate of 1 KHz per channel, the
     channel skew is 250 us ( 1 ms / 4).  Burst mode minimized channel-to-
     channel skew by clocking the A/D at the maximum rate between successive

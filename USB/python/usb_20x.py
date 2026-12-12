@@ -183,7 +183,7 @@ class usb_20x(mccUSB):
   def BuildGainTable(self):
     """
     Builds a lookup table of single ended multiplexed calibration
-    coefficents to translate values into voltages: The calibration
+    coefficients to translate values into voltages: The calibration
     coefficients are stored in onboard FLASH memory on the device in
     IEEE-754 4-byte floating point values.
 
@@ -704,7 +704,7 @@ class usb_20x(mccUSB):
     """
     This commands reads the device USB serial number.  The serial
     number consists of 8 bytes, typically ASCII numeric or hexadecimal
-    digits (i.e. "00000001"). The new serial number will be wtored but
+    digits (i.e. "00000001"). The new serial number will be stored but
     not used until the device is reset.
     """
     

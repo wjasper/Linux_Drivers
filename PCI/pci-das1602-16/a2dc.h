@@ -130,7 +130,7 @@ typedef struct BOARD_REC {
   u16 nSpare1;           // BADR1+2  ADC Mux/Control
   u16 nSpare2;           // BADR1+4  ADC trigger
   u16 nSpare3;           // BADR1+8  DAC control
-  int  irq;              // IRQ inturrepts
+  int  irq;              // IRQ interrupts
   int  busyRead;         // busy = TRUE, free = FALSE
   int  busyWrite;        // busy = TRUE, free = FALSE
   int  DAC0_AND_DAC1;    // Simultaneous DAC0/1
@@ -317,7 +317,7 @@ typedef struct DIO_CHANNEL_REC {
 /***************************************************************
  PCI-DAS1602 non-volatile RAM organization
  This table stores the address offsets for the various 
- calibration coeffecients
+ calibration coefficients
 ***************************************************************/
 #define ADC_BIP10V_COEFF      0x0bc
 #define ADC_BIP5V_COEFF       0x0bf

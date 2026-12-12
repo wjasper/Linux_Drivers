@@ -2,7 +2,7 @@
 #	
 #	Makefile for building:
 #
-#		pci-dda0X-12.o:  PCI-DDA0X/12 adapater Linux loadable module.
+#		pci-dda0X-12.o:  PCI-DDA0X/12 adapter Linux loadable module.
 #		test-dda0X-12:   Program to test PCI-DDA0X/12 module
 #
 #               Copyright (C) August 9, 2007

@@ -81,7 +81,7 @@ static int wMaxPacketSize;  // will be the same for all devices of this type so
 void usbBuildGainTable_USB1208HS(libusb_device_handle *udev, float table[NMODE][NGAINS_1208HS][2])
 {
   /*
-    Builds a lookup table of calibration coefficents to translate values into voltages:
+    Builds a lookup table of calibration coefficients to translate values into voltages:
        voltage = value*table[mode#][gain#][0] + table[mode#][gain#][1]
      only needed for fast lookup.
   */
@@ -103,7 +103,7 @@ void usbBuildGainTable_USB1208HS(libusb_device_handle *udev, float table[NMODE][
 void usbBuildGainTable_USB1208HS_4AO(libusb_device_handle *udev, float table_AO[NCHAN_AO_1208HS][2])
 {
   /*
-    Builds a lookup table of calibration coefficents to translate values into voltages:
+    Builds a lookup table of calibration coefficients to translate values into voltages:
     corrected value = value*table[VDAC#][0] + table[VDAC][1]
   */
 
@@ -288,7 +288,7 @@ void usbAInScanStart_USB1208HS(libusb_device_handle *udev, uint32_t count, uint3
 
   struct AInScan_t {
     uint32_t count;        // The total number of scans to perform (0 for continuous scan)
-    uint32_t retrig_count; // The numer of scans to perform for each trigger in retrigger mode.
+    uint32_t retrig_count; // The number of scans to perform for each trigger in retrigger mode.
     uint32_t pacer_period; // The pacer timer period value. (0 for AI_CLK_IN).
     uint8_t  channels;     // bitmask: the channels to be included in the scan.
     uint8_t  packet_size;  // Number of samples - 1 to transfer at a time.
@@ -515,7 +515,7 @@ void usbAOutScanStart_USB1208HS(libusb_device_handle *udev, uint32_t count, uint
                   bit 2: 1 = include channel 2 in output scan
                   bit 3: 1 = include channel 3 in output scan
                   bit 4: 1 = use trigger
-                  bit 5: 1 = retirgger mode, 0 = normal trigger
+                  bit 5: 1 = retrigger mode, 0 = normal trigger
 		  bit 6: reserved
 		  bit 7: reserved
 		  
@@ -563,10 +563,10 @@ int usbAOutScanWrite_USB1208HS(libusb_device_handle *udev, uint32_t count, uint1
 
     The bulk out max packet sizes are 512 bytes when enumerated as a
     highspeed device and 64 bytes when enumerated as a full-speed
-    device.  Bulk transaction will be considred complete when a packet
+    device.  Bulk transaction will be considered complete when a packet
     is sent that is less than the max packet size.  If an integer
     multiple of the max packet size of data is to be sent during a
-    transaction, an emplty packet must be sent to indicate the end of
+    transaction, an empty packet must be sent to indicate the end of
     the transaction.
   */
 

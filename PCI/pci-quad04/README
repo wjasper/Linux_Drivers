@@ -76,7 +76,7 @@ ModList
 6. Copy the file 61-mcc.rules to /etc/udev/rules.d,
    (or 60-mcc.rules for the older 2.6 kernel).
 
-   or inlcude the following rule:
+   or include the following rule:
 
 #Enable non-root access to pci devices
 SUBSYSTEM=="quad04",      KERNEL=="channel[0-9]_*",    NAME="quad04/%k",      MODE="666"
@@ -151,7 +151,7 @@ The following ioctl() functions have been implemented:
     command is an 8-bit value.  See pci-quad04.h
 
 2.  ioctl(fd, GET_CMD_REG, &flag);
-    Reads the flag regester for the counter on the LS7266R1.
+    Reads the flag register for the counter on the LS7266R1.
     FLAG is an 8-bit value.  See pci-quad04.h
 
 3. ioctl(fd, LOAD_IRCR_REG, reg);

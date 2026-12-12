@@ -45,7 +45,7 @@
 /* Analog Output Commands */
 #define AOUT             (0x18) // Write analog output channel
 #define AOUT_SCAN_CFG    (0x19) // Analog output scan configuration
-#define AOUT_START       (0x1A) // Start analog ouput scan
+#define AOUT_START       (0x1A) // Start analog output scan
 #define AOUT_STOP        (0x1B) // Stop analog output scan
 #define AOUT_CONFIG      (0x1D) // Analog output channel configuration
 
@@ -75,7 +75,7 @@ static int wMaxPacketSize;  // will be the same for all devices of this type so
 
 void usbBuildGainTable_USB1608HS(libusb_device_handle *udev, float table[NCHAN_1608HS][NGAINS_1608HS][2])
 {
-  /* Builds a lookup table of calibration coefficents to translate values into voltages:
+  /* Builds a lookup table of calibration coefficients to translate values into voltages:
        voltage = value*table[chan#][gain#][0] + table[chan#][gain#][1]
      only needed for fast lookup.
   */
@@ -263,10 +263,10 @@ int usbAInScan_USB1608HS(libusb_device_handle *udev, uint16_t *data)
   /*
   Data format:
 
-  low channel samlpe 0: lowchannel + 1 sample 0: ... hichannel sample 0: [DIn value]
-  low channel samlpe 1: lowchannel + 1 sample 1: ... hichannel sample 1: [DIn value]
+  low channel sample 0: lowchannel + 1 sample 0: ... hichannel sample 0: [DIn value]
+  low channel sample 1: lowchannel + 1 sample 1: ... hichannel sample 1: [DIn value]
   ...
-  low channel samle n: lowchannel + 1 sample n: ... hichannel sample n: [DIn value]
+  low channel sample n: lowchannel + 1 sample n: ... hichannel sample n: [DIn value]
 
   The DIn data will be a 16-bit value in order to keep the data word-aligned and the
   upper byte will always be 0.
@@ -275,7 +275,7 @@ int usbAInScan_USB1608HS(libusb_device_handle *udev, uint16_t *data)
    struct AInScanConfig_t {
     uint8_t lowchannel;      // the first channel of the scan (0-7)
     uint8_t numchannels;     // the number of channels in the scan - 1 (0-7)
-    uint8_t count[3];        // uint24; Total numer of scans to perform, used only in single execution mode.
+    uint8_t count[3];        // uint24; Total number of scans to perform, used only in single execution mode.
     uint8_t timer_period[4]; // pacer time period value
     uint8_t options;         /* bit field that controls various options:
 			    bit 0:  1 = single execution, 0 = continuous execution
@@ -331,7 +331,7 @@ int usbAIn_USB1608HS(libusb_device_handle *udev, uint16_t *data)
   /*
     This command returns the value from the analog input channels.  The channels
     are configured with AInConfig.  This command will result in a bus stall if
-    an AIn scan is currently runnning.
+    an AIn scan is currently running.
   */
   uint8_t requesttype = (DEVICE_TO_HOST | VENDOR_TYPE | DEVICE_RECIPIENT);
 
@@ -376,7 +376,7 @@ void usbAOutRead_USB1608HS(libusb_device_handle *udev, uint16_t *data)
 void usbAOutScanStart_USB1608HS(libusb_device_handle *udev)
 {
   /*
-    This command starts the analog output scan using the parameters previouly written
+    This command starts the analog output scan using the parameters previously written
     with AOutScanConfig.  This command will result in a bus stall if an AOut scan
     is currently running.
   */
@@ -485,7 +485,7 @@ void usbAOutScanConfig_USB1608HS(libusb_device_handle *udev, uint32_t nscans, fl
     Timer calculation:
     preload = (10MHz/ (frequency*prescaler)) - 1;
     Example: Data rate = 10kHz
-    With a prescaler = 1: prelaod = (10MHz/(10kHz*1)) - 1 = 999 (0x03E7)
+    With a prescaler = 1: preload = (10MHz/(10kHz*1)) - 1 = 999 (0x03E7)
 
     The same time base is used for both channels when the scan involves two channels.
 
@@ -748,12 +748,12 @@ void usbUpdateMode_USB1608HS(libusb_device_handle *udev, uint8_t device)
   /*
     This command puts the device into code update mode, which allows updating
     the code for the microcontroller or FPGA.  The unlock code must be correct
-    as a futher safety device.  If the device is not in code update mode all of
-    the other ocde uipdate commands will result in a control pipe stall.  A Reset
+    as a further safety device.  If the device is not in code update mode all of
+    the other ocde update commands will result in a control pipe stall.  A Reset
     command must be issued at the end of the code update in order to return the
     device to operation with the new code.
 
-    Note:  The FPGA FLASH configuration memory will be erased on receiveing this
+    Note:  The FPGA FLASH configuration memory will be erased on receiving this
     command if the FPGA is selected, which will cause the device to stop responding
     for approximately 2.5 seconds.
   */
@@ -844,9 +844,9 @@ uint16_t usbUpdateChecksum_USB1608HS(libusb_device_handle *udev)
   /*
     The command reads or resets the checksum value that is calculated by the update
     code.  This command is not accepted unless the device is in update mode.  Each
-    block of data to be written will add to the cheksum.  This is used by the
+    block of data to be written will add to the checksum.  This is used by the
     application to verify that all of the blocks were received by the update code.
-    The checksum will be reset to 0 whenthis is sent as an output.
+    The checksum will be reset to 0 when this is sent as an output.
   */
   uint16_t checksum;  // The current checksum of received data, equal to sum(data)
   uint8_t requesttype = (DEVICE_TO_HOST | VENDOR_TYPE | DEVICE_RECIPIENT);
@@ -871,7 +871,7 @@ float volts_USB1608HS(libusb_device_handle *udev, const int channel, const int g
   
   /*
     Build a table of slopes and offsets.
-    NOTE: Lookup table not global so routine is reentriant
+    NOTE: Lookup table not global so routine is reentrant
     For faster implementation, call usbBuildGainTable_USB1608HS
   */
 

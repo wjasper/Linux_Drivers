@@ -93,7 +93,7 @@ Note:   The driver tries to install itself in /lib/modules/`uname -r`/kernel/dri
 6. Copy the file 61-mcc.rules to /etc/udev/rules.d,
    (or 60-mcc.rules for the older 2.6 kernel).
 
-   or inlcude the following rule:
+   or include the following rule:
 
 #Enable non-root access to pci devices
 SUBSYSTEM=="das08",      KERNEL=="ad[0-9]_[0-7]", NAME="das08/%k",      MODE="666"

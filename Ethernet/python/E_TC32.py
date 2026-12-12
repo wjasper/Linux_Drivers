@@ -1012,7 +1012,7 @@ class E_TC32:
             00 - Alarm can only be set by valid temperature reading
             01 - An open thermocouple or common-mode voltage error will also set the alarm
             10 - Only an open thermocouple or common-mode voltage will set the alarm,
-                 termperature is ignored.
+                 temperature is ignored.
             11 - invalid.
       bit 7: reserved.
     """
@@ -1086,7 +1086,7 @@ class E_TC32:
             00 - Alarm can only be set by valid temperature reading
             01 - An open thermocouple or common-mode voltage error will also set the alarm
             10 - Only an open thermocouple or common-mode voltage will set the alarm,
-                 termperature is ignored.
+                 temperature is ignored.
             11 - invalid.
       bit 7: reserved.
     """
@@ -2188,7 +2188,7 @@ class E_TC32:
     will be in hex BCD (i.e. 0x0103 is version 1.03)
     
      version_comms           The communications micro firmware version
-     boot_version_comms      The communcations micro bootloader firmware version
+     boot_version_comms      The communications micro bootloader firmware version
      version_base            The base measurement micro firmware version
      boot_version_base       The base measurement micro bootloader firmware version
      version_EXP             The EXP measurement micro firmware version

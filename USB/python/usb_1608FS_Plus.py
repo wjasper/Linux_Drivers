@@ -326,7 +326,7 @@ class usb_1608FS_Plus(mccUSB):
 
      options:  bit field that controls scan options
        bit 0: 1 = immediate transfer mode, 0 = block transfer mode
-       bit 1: 1 = output internal pacer on SYNC, 0 = do not output internal pacer (ignored wien using external clock for pacing)
+       bit 1: 1 = output internal pacer on SYNC, 0 = do not output internal pacer (ignored when using external clock for pacing)
        bits 2-4: Trigger setting
                    0: no trigger
                    1: Edge/rising
@@ -426,7 +426,7 @@ class usb_1608FS_Plus(mccUSB):
     command will result in a bus stall if an AIn scan is currently
     running.
 
-    ranges  8 bytes channel ranges, each byte corrsponds to an input channel
+    ranges  8 bytes channel ranges, each byte corresponds to an input channel
             Range #     Input range
              0            +/- 10 V
              1            +/- 5 V
@@ -652,7 +652,7 @@ class usb_1608FS_Plus(mccUSB):
     """
     This commands reads the device USB serial number.  The serial
     number consists of 8 bytes, typically ASCII numeric or hexadecimal
-    digits (i.e. "00000001"). The new serial number will be wtored but
+    digits (i.e. "00000001"). The new serial number will be stored but
     not used until the device is reset.
     """
     

@@ -2,7 +2,7 @@
 #	
 #	Makefile for building:
 #
-#		pci-das08.o: PCI-DAS08 A/D adapater Linux loadable module.
+#		pci-das08.o: PCI-DAS08 A/D adapter Linux loadable module.
 #		test-das08:  Program to test das08.o
 #
 #               Copyright (C) October 4, 1999

@@ -97,7 +97,7 @@
 typedef struct BOARD_REC {
   u32 pci_control_reg; /* BADR1 + 0x4c                      */
   int IRQComplete;       /* 1 = IRQ Complete                  */
-  int  irq;              /* IRQ inturrepts                    */
+  int  irq;              /* IRQ interrupts                    */
   u32 counter;           /* 32 bits of data for 82C54 Counter */
   u16 base1;             /* Base1 address of DIO board        */
   u16 base3;             /* Base3 address of DIO board        */
@@ -159,9 +159,9 @@ typedef struct CHANNEL_REC {
  * 8255 Interrupt Source Configure  Register 2 base3+0x14
  **************************************************************************/
 #define INTEN   (0x4)  /* Enables or disables interrupts. 1 = enabled,  0 = disabled  */
-#define CTRIR   (0x2)  /* Enables or disables coutners as interupt source. 
-                          1 = counters may generate interrutps.
-                          0 = counters can not generate interrutps.                   */
+#define CTRIR   (0x2)  /* Enables or disables coutners as interrupt source. 
+                          1 = counters may generate interrupts.
+                          0 = counters can not generate interrupts.                   */
 #define CTR1     (0x1) /* Controls whether counter 2 is the interrupt source,
 		          or counter 1 is the interrupt source.  When CTR1 is
 		          set to 1, the interrupt source is counter 2 and counter 1

@@ -567,7 +567,7 @@ static ssize_t das4020_read(struct file *filePtr, char *buf, size_t count, loff_
       BoardData[board].busyRead = TRUE;
     }
 
-    /* Set up configuration and load calibration coefficeints */
+    /* Set up configuration and load calibration coefficients */
    #ifdef DEBUG
       printk("read:  BoardData[board].bitmask = %#x   ChanADC[board][chan].bitmask = %#x\n",
 	     BoardData[board].bitmask, ChanADC[board][chan].bitmask);
@@ -1587,7 +1587,7 @@ static u16 read_pci_das4020_EEPROM( u8 addr, BoardRec *boardData )
   return coeff;
 }
 
-/* Reads the calibration coeffs (gain and offset) from the EEPROM  and stroers it int cal_data array */
+/* Reads the calibration coeffs (gain and offset) from the EEPROM  and stores it int cal_data array */
 static void store_calibration_coef(BoardRec *boardData) 
 {
   int i;
@@ -2008,7 +2008,7 @@ static int set_config(BoardRec *boardData)
   // If we're using the internal clock, then scan_rate is the frequency
   // at which we trigger the dacs.  If we're using an external clock, then
   // we don't know the external clock frequency.  Hence, scan_rate is
-  // interpretted as the value to jam into the divisor register.  The
+  // interpreted as the value to jam into the divisor register.  The
   // minimum allowed divisor is two.
   //
 
@@ -2473,7 +2473,7 @@ static int dma_read(ADC_ChanRec *chanRec, struct file *readfile, BoardRec *board
       PLX_DMA_DESC_IS_PCI | PLX_DMA_DESC_TO_HOST | virt_to_bus((&boardData->chain_desc[0])));
 #endif
 
-  /* 7. Enabling PCI interrups */
+  /* 7. Enabling PCI interrupts */
   plx_intcsr = readl(PLX_INTCSR);
   plx_intcsr |= PLX_PCI_IE | PLX_PCI_LOCAL_IE | PLX_LCL_DMA1_IE | PLX_LCL_IE;
   writel(plx_intcsr, PLX_INTCSR);

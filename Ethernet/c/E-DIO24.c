@@ -28,7 +28,7 @@
 bool DIn_DIO24(EthernetDeviceInfo *device_info, uint32_t *value)
 {
   /* This command reads the current state of the DIO pins.  A 0 in a
-     bit position indicates the correspoing pin is reading a low
+     bit position indicates the corresponding pin is reading a low
      state, and a 1 indicates a high state.
   */
 
@@ -396,7 +396,7 @@ bool CounterW_DIO24(EthernetDeviceInfo *device_info)
 
 bool BlinkLED_DIO24(EthernetDeviceInfo *device_info, unsigned char count)
 {
-  // This comman will blink the device power LED "count" times.
+  // This command will blink the device power LED "count" times.
 
   int sock = device_info->sock;
   unsigned char buffer[64];
@@ -713,7 +713,7 @@ bool ConfigMemoryW_DIO24(EthernetDeviceInfo *device_info, uint16_t address, uint
      to the config memory, first write the unlock code 0xAA55 to
      address 0x10.  Writes to the entire meemory range are then
      possible.  Write any other value to address 0x10 to lock the
-     memory after writing.  The amount of data to be writeen is
+     memory after writing.  The amount of data to be written is
      inferred from the frame count - 2.
 
      address: the start address for writing (0-0xf)
@@ -1070,13 +1070,13 @@ bool BootloaderMemory_DIO24(EthernetDeviceInfo *device_info, uint16_t address, u
      code and 0x1FC00000 - 0x1FC01FFF for C startup code and
      interrupts.  Writes outside these ranges are ignored.  The
      bootloader memory is write protected and must be unlocked in
-     order to write the memory.  The unlock proceedure is to write the
+     order to write the memory.  The unlock procedure is to write the
      unlock code 0xAA55 to address 0xFFFFFFFE.  Writes to the entire
      memory range are then possible.  Write any other value to address
      0xFFFFFFFE to lock the memory after writing.
 
      The FLASH memory must be erased prior to programming.  A bulk
-     erase is perfomred by writing 0xAA55 to address 0x80000000 after
+     erase is performed by writing 0xAA55 to address 0x80000000 after
      unlocking the memory for write.  The bulk erase will require
      approximately 150ms to complete.  Once the erase is complete, the
      memory may be written; however, the device will not be able to
@@ -1084,9 +1084,9 @@ bool BootloaderMemory_DIO24(EthernetDeviceInfo *device_info, uint16_t address, u
      reset until the bootloader is completely written and verified
      using readBootloaderMemory_DIO24().
 
-     The writes are perfomred on 4-byte boundaries internally and it
+     The writes are performed on 4-byte boundaries internally and it
      is recommended that the output data be sent in the same manner.
-     The amount of data to be written is inferred frolm the frame
+     The amount of data to be written is inferred from the frame
      count - 2.  The maximum count value is 1024.
   */
 

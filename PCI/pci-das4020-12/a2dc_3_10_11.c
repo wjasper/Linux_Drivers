@@ -625,7 +625,7 @@ static ssize_t das4020_read( struct file *filePtr, char *buf, size_t count, loff
       BoardData[board].busyRead = TRUE;
     }
 
-    /* Set up configuration and load calibration coefficeints */
+    /* Set up configuration and load calibration coefficients */
    #ifdef DEBUG
       printk("read:  BoardData[board].bitmask = %#x   ChanADC[board][chan].bitmask = %#x\n",
 	     BoardData[board].bitmask, ChanADC[board][chan].bitmask);
@@ -2488,7 +2488,7 @@ static int dma_read( ADC_ChanRec *chanRec, struct file *readfile, BoardRec *boar
       PLX_DMA_DESC_IS_PCI | PLX_DMA_DESC_TO_HOST | virt_to_bus((&boardData->chain_desc[0])));
 #endif
 
-  /* 7. Enabling PCI interrups */
+  /* 7. Enabling PCI interrupts */
   plx_intcsr = readl(PLX_INTCSR);
   plx_intcsr |= PLX_PCI_IE | PLX_PCI_LOCAL_IE | PLX_LCL_DMA1_IE | PLX_LCL_IE;
   writel(plx_intcsr, PLX_INTCSR);

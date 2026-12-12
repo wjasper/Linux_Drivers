@@ -367,8 +367,8 @@ class usb_2020(mccUSB):
     ranges that are currently set on the desired channels will be used
     (these may be changed with AInConfig) This command will result in
     a bus stall if an AInScan is currently running.  The data on this
-    devie goes straight into DRAM memory and will be uploaded over USB
-    when the count is reached, or ethe meory becomes full.
+    device goes straight into DRAM memory and will be uploaded over USB
+    when the count is reached, or the memory becomes full.
 
     count:        the total number of scans to perform (0 for continuous scan)
     retrig_count: the number of scans to perform for each trigger in retrigger mode
@@ -413,7 +413,7 @@ class usb_2020(mccUSB):
       lowchannel sample n: lowchannel + 1 sample n: ... :hichannel sample n
 
     The scan will not begin until the AInScanStart command is sent (and
-    any trigger conditiions are met.)  Data will be sent until reaching
+    any trigger conditions are met.)  Data will be sent until reaching
     the specified count or an AInScanStop command is sent.
 
     The packet_size parameter is used for low sampling rates to avoid
@@ -493,7 +493,7 @@ class usb_2020(mccUSB):
   def AInScanRead(self):
     """
     Bulk transactions will be considered complete when a packet is sent
-    that is less than the max packet size.  If an integer muliple of the
+    that is less than the max packet size.  If an integer multiple of the
     max packet size of data is to be sent during a transaction, an empty
     packet must be sent to indicate the end of the transaction.
     """

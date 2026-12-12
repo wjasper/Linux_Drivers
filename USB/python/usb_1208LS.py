@@ -244,7 +244,7 @@ class usb_1208(mccUSB):
     external trigger mode, wait for the device to send back notice (0xc3) then
     startup the acquisition
     
-    In burst mode, wait for end-of-block acqusition (0xa5) then startup acquisition
+    In burst mode, wait for end-of-block acquisition (0xa5) then startup acquisition
     '''
 
     # Calculate timer_preload and timer_prescale values
@@ -407,7 +407,7 @@ class usb_1208(mccUSB):
 
   def MemRead(self, address, count):
     '''
-    This command reads data from the configuration memeory (EEPROM).
+    This command reads data from the configuration memory (EEPROM).
     
        address: the start address for the read.
                |-----------------------------------------|
@@ -495,7 +495,7 @@ class usb_1208(mccUSB):
     in the AInScan command to utilize this feature.
     
      type:  the type of trigger  (0 = external trigger falling edge, 1 = external trigger rising edge)
-     chan:  the digial bit that receives the trigger signal(0 for USB-120LS, 0-3 for miniLAB 1008)
+     chan:  the digital bit that receives the trigger signal(0 for USB-120LS, 0-3 for miniLAB 1008)
     '''
     self.h.write([self.SET_TRIGGER, type, chan, 0, 0, 0, 0, 0, 0])
 

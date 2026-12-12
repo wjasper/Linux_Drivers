@@ -39,7 +39,7 @@ extern double TypeKReverseExtra[3];
 
 void usbBuildGainTable_USB2001TC(libusb_device_handle *udev, float table[NGAINS_USB2001_TC][2])
 {
-  /* Builds a lookup table of calibration coefficents to translate values into voltages:
+  /* Builds a lookup table of calibration coefficients to translate values into voltages:
      The calibration coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 

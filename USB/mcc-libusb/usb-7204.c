@@ -74,7 +74,7 @@ static int wMaxPacketSize;  // will be the same for all devices of this type so
 
 void usbBuildGainTable_USB7204(libusb_device_handle *udev, Calibration_AIN table[NMODE][NGAINS_USB7204][NCHAN_USB7204])
 {
-  /* Builds a lookup table of calibration coefficents to translate values into voltages:
+  /* Builds a lookup table of calibration coefficients to translate values into voltages:
      The calibration coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 
@@ -261,7 +261,7 @@ void usbDConfigPort_USB7204(libusb_device_handle *udev, uint8_t port, uint8_t di
 uint8_t usbDPortR_USB7204(libusb_device_handle *udev, uint8_t port)
 {
   /* This command reads/writes the DIO port. The digital port is bitwise configurable, so may be any 
-     conbination  of inputs and outputs.  The return value will be the value seen at the port pins. 
+     combination  of inputs and outputs.  The return value will be the value seen at the port pins. 
   */
 
   uint8_t requesttype = (DEVICE_TO_HOST | VENDOR_TYPE | DEVICE_RECIPIENT);
@@ -329,9 +329,9 @@ void usbAInScan_USB7204(libusb_device_handle *udev, uint8_t lowchannel, uint8_t 
       highchannel:  the last channel of the scan (0-15)
       count:        the total number of scans to perform, used only in single execution and burst modes.
                     value of 0 sets for continuous execution.
-                    Note: the actual number of smaples returned is count*(highchannel - lowchannel +1)
+                    Note: the actual number of samples returned is count*(highchannel - lowchannel +1)
       frequency:    sample frequency in Samples/second
-      options:      bit 0: 1 = single execution         0 = continusous execution (note also set count = 0) 
+      options:      bit 0: 1 = single execution         0 = continuous execution (note also set count = 0) 
                     bit 1: 1 = immediate transfer mode, 0 = block transfer mode
                     bit 2: 1 = use external trigger
                     bit 3: not used
@@ -358,12 +358,12 @@ void usbAInScan_USB7204(libusb_device_handle *udev, uint8_t lowchannel, uint8_t 
     AInStop is sent, or a data overrun occurs resulting in a Status of
     OVERRUN (and the BULK IN endpoint STALLing.  The BULK IN endpoint
     must be RESET in order to acquire again).  The size of the bulk
-    transfers will vary depending on the munber of channels in the
+    transfers will vary depending on the number of channels in the
     scan.
 
     Burst I/O mode will sample data to the onboard SRAM FIFO until
     full, and then return the data in continuous transfers.  Prescaler
-    voalues above 1:8 are not allowed in burst I/O mode.  Single
+    values above 1:8 are not allowed in burst I/O mode.  Single
     execution and immediate transfer bits will be ignored in this
     mode.
 
@@ -562,7 +562,7 @@ void usbAOutScanReset_USB7204(libusb_device_handle *udev)
 {
   /*
     This command stops ad clears the internal USB BULK buffers (x2), resets
-    internal FIFO pointers and FIFO Depth.  Also unstalls Bulk Endpoint
+    internal FIFO pointers and FIFO Depth.  Also uninstalls Bulk Endpoint
     in the event of an underrun.
   */
 

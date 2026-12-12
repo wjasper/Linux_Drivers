@@ -369,7 +369,7 @@ void usbSetSync_USB31XX(hid_device *hid, uint8_t type)
 uint8_t usbGetStatus_USB31XX(hid_device *hid)
 {
   /* 
-    This command retrives the status of the device. 
+    This command retrieves the status of the device. 
        Bit 0:    0 = Sync slave, 1 = Sync master
        Bit 1-7:  Unused.
   */
@@ -514,7 +514,7 @@ int usbWriteCode_USB31XX(hid_device *hid, uint32_t address, uint8_t count, uint8
 {
   /*
     This command writes to the program memory in the device.  This command is not accepted
-    unlesss the device is in update mode.  The command will normally be used when downloading a
+    unless the device is in update mode.  The command will normally be used when downloading a
     new hex file, so it supports the memory ranges tht may be found in the hex file.
 
     The address ranges are:

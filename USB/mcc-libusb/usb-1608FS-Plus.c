@@ -67,7 +67,7 @@ static int wMaxPacketSize;  // will be the same for all devices of this type so
 
 void usbBuildGainTable_USB1608FS_Plus(libusb_device_handle *udev, float table[NCHAN_USB1608FS_PLUS][NGAINS_USB1608FS_PLUS][2])
 {
-  /* Builds a lookup table of calibration coefficents to translate values into voltages:
+  /* Builds a lookup table of calibration coefficients to translate values into voltages:
      The calibration coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 
@@ -189,7 +189,7 @@ void usbDLatchW_USB1608FS_Plus(libusb_device_handle *udev, uint8_t value)
 uint16_t usbAIn_USB1608FS_Plus(libusb_device_handle *udev, uint8_t channel, uint8_t range)
 {
   /*
-    This command reads the value of an anlog input channel.  This command will result
+    This command reads the value of an analog input channel.  This command will result
     in a bus stall if an AInScan is currently running.
   */
   uint16_t value;
@@ -212,14 +212,14 @@ void usbAInScanStart_USB1608FS_Plus(libusb_device_handle *udev, uint32_t count, 
      32-bit timer running at a base rate of 40 MHz.  The timer is
      controlled by pacer_period.  This value is the period of the scan
      and the ADCs are clocked at this rate.  A pulse will be output at
-     the SYNC pin at every pacer_period interval if SYNC is configred
-     as an output.  The equation for calucating pacer_period is:
+     the SYNC pin at every pacer_period interval if SYNC is configured
+     as an output.  The equation for calculating pacer_period is:
 
      pacer_period = [40 MHz / (A/D frequency)] - 1
 
      If pacer_period is set to 0, the device does not generate an A/D
      clock.  It uses the SYNC pin as an input and the user must
-     provide the pacer sourece.  The A/Ds acquire data on every rising
+     provide the pacer source.  The A/Ds acquire data on every rising
      edge of SYNC; the maximum allowable input frequency is 100 kHz.
 
      The data will be returned in packets untilizing a bulk endpoint.
@@ -261,7 +261,7 @@ void usbAInScanStart_USB1608FS_Plus(libusb_device_handle *udev, uint32_t count, 
     uint8_t channels;       // bit field that selects the channels in the scan;
     uint8_t options;     /* bit field that controls scan options:
 			  bit 0:   0 = block transfer mode, 1 = immediate transfer mode
-                          bit 1:   0 = do not output internal pacer (ignored whn using external clock for pacing).
+                          bit 1:   0 = do not output internal pacer (ignored when using external clock for pacing).
                                    1 = output internal pacer on SYNC
 	                  bit 2-4: Trigger setting:
                                    0: to trigger

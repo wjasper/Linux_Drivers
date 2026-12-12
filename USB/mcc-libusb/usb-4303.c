@@ -331,7 +331,7 @@ void usbSet9513Config_USB4303(hid_device *hid, uint8_t chip, uint16_t settings)
   set9513Config.reportID = SET9513CONFIG;
   set9513Config.chip = chip;
   set9513Config.settings[0] = (uint8_t) (settings & 0xff);          // low byte
-  set9513Config.settings[1] = (uint8_t) (settings >> 0x8) & 0xff;   // hight byte
+  set9513Config.settings[1] = (uint8_t) (settings >> 0x8) & 0xff;   // high byte
 
   PMD_SendOutputReport(hid, (uint8_t *) &set9513Config, sizeof(set9513Config));
 }
@@ -462,12 +462,12 @@ uint16_t usbReadFreq_USB4303(hid_device *hid, uint8_t chip, uint8_t source, uint
 
     (gating interval in ms) = interval_counts / (internal clock frequency in MHz)
 
-    The response is the total number of rising edges received on the input specificied by source
+    The response is the total number of rising edges received on the input specified by source
     during the gating interval.  To calculate the frequency from this use the following:
 
     (frequency in Hz) = [(received pulses) / (gating interval in ms)] * 1000
 
-    If an overrun occurs (more than 65,535 rising edges are received during the gatin interval), the
+    If an overrun occurs (more than 65,535 rising edges are received during the gating interval), the
     response will be 0xff.
   */
 
@@ -579,7 +579,7 @@ int usbReset_USB4303(hid_device *hid)
 uint32_t usbGetStatus_USB4303(hid_device *hid)
 {
   /*
-    This command retrives the status of the device.
+    This command retrieves the status of the device.
   */
   uint32_t status;
   int nread;

@@ -914,7 +914,7 @@ class usb2600(mccUSB):
   def TimerParamsR(self, timer):
     """
     This command reads/writes all timer parameters in one call.
-    See the individual command descriptions for futher information
+    See the individual command descriptions for further information
     on each parameter.
 
     timer:     the timer selected (0-3)
@@ -1408,7 +1408,7 @@ class usb_2637(usb2600):
                   bit 2: 1 = include channel 2 in output scan
                   bit 3: 1 = include channel 3 in output scan
                   bit 4: 1 = use trigger
-                  bit 5: 1 = retirgger mode, 0 = normal trigger
+                  bit 5: 1 = retrigger mode, 0 = normal trigger
 		  bit 6: reserved
 		  bit 7: reserved
     Notes:
@@ -1441,7 +1441,7 @@ class usb_2637(usb2600):
     is only accepted if there is room in the FIFO.  Output data bay be
     sent to the FIFO before the start of the scan, and the FIFO is
     cleared when the AOutScanClearFIFO command is received.  The scan
-    will not begin until the AOutScanStart command is sent (and outupt
+    will not begin until the AOutScanStart command is sent (and output
     data is in the FIFO).  Data will be output until reaching the
     specified number of scans (in single execution mode) or an
     AOutScanStrop command is sent.

@@ -29,7 +29,7 @@ def toContinue():
     return False
 
 def main():
-  # initalize the class
+  # initialize the class
   try:
     usb1608FS_Plus = usb_1608FS_Plus()
     print("USB-1608FS_Plus device found.")

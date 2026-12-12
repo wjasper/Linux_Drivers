@@ -50,7 +50,7 @@
 #define SET_TRIGGER      (0x42) // Configure external trigger
 #define SET_SYNC         (0x43) // Configure sync input/output
 #define GET_STATUS       (0x44) // Get device status
-#define SET_CAL          (0x45) // Set calibaration output
+#define SET_CAL          (0x45) // Set calibration output
 
 #define PREPARE_DOWNLOAD (0x50) // Prepare for program memory download
 #define WRITE_CODE       (0x51) // Write program memory
@@ -63,7 +63,7 @@
 
 void usbBuildCalTable_USB1616FS(libusb_device_handle *udev, float table_AIN[NGAINS_USB1616FS][NCHAN_USB1616FS][2])
 {
-  /* Builds a lookup table of calibration coefficents to translate values into voltages:
+  /* Builds a lookup table of calibration coefficients to translate values into voltages:
        voltage = value*table[gain#][chan#][0] + table[gain#][chan#][1]
      only needed for fast lookup.
   */
@@ -435,7 +435,7 @@ int usbAInScan_USB1616FS(libusb_device_handle *udev, uint8_t lowchannel, uint8_t
 {
   /*
     This command scans a range of analog input channels and sends the
-     readings in inerrupt transfers.  The gain ranges that are currently
+     readings in interrupt transfers.  The gain ranges that are currently
      set on the desired channels will be used (these may be changed
      with AIn or ALoadQueue
 
@@ -792,12 +792,12 @@ void usbSetSync_USB1616FS(libusb_device_handle *udev, uint8_t type)
     This command configures the sync signal.  The sync signal may be used to synchronize the
     analog input scan of multiple devices.  When multiple devices are to be used, one device is
     selected as the master and the rest as slaves.  The sync signal of all devices must be wired
-    together.  The master will output a pulse every sample, and all the devices will acquire thier
+    together.  The master will output a pulse every sample, and all the devices will acquire their
     samples simultaneously.  The may also be used to pace one or more devices from an external
     TTL/CMOS clock signal (max rate = 50kHz)
 
     This may also be used with an external trigger; the external trigger signal should be brought to
-    the master device, and all devices will begin sampling wihen the master is triggered.
+    the master device, and all devices will begin sampling when the master is triggered.
 
     If the device is configured as a slave, it will not acquire data when given an AInScan command
     until it detects a pulse onthe syc input.
@@ -920,7 +920,7 @@ int usbWriteMemory_USB1616FS(libusb_device_handle *udev, uint16_t address, uint8
 {
   /* 
     This command writes to the non-volatile EEPROM memory on the
-    device. The non-volatile memory is used to store clibration
+    device. The non-volatile memory is used to store calibration
     coefficients, system information, and user data. 
 
     Locations 0x000-0x07F are reserved for firmware and my not be written.

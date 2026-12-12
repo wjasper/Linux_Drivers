@@ -30,7 +30,7 @@ def toContinue():
     return False
   
 def main():
-  # initalize the class
+  # initialize the class
   usb1408FS = usb_1408FS()
 
   # print out the calibration tables

@@ -46,7 +46,7 @@
 
 /* Analog Output Commands  USB-1608GX-2A0 only*/
 #define AOUT              (0x18) // Read/Write analog output channel
-#define AOUT_SCAN_START   (0x1A) // Start analog ouput scan
+#define AOUT_SCAN_START   (0x1A) // Start analog output scan
 #define AOUT_SCAN_STOP    (0x1B) // Stop analog output scan
 #define AOUT_CLEAR_FIFO   (0x1C) // Clear data in analog output FIFO
 
@@ -85,7 +85,7 @@ static int wMaxPacketSize = 0;          // will be the same for all devices of t
 
 void usbBuildGainTable_USB1608G(libusb_device_handle *udev, float table[NGAINS_1608G][2])
 {
-  /* Builds a lookup table of calibration coefficents to translate values into voltages:
+  /* Builds a lookup table of calibration coefficients to translate values into voltages:
        voltage = value*table[gain#][0] + table[gain#][1]
      only needed for fast lookup.
   */
@@ -104,7 +104,7 @@ void usbBuildGainTable_USB1608G(libusb_device_handle *udev, float table[NGAINS_1
 void usbBuildGainTable_USB1608GX_2AO(libusb_device_handle *udev, float table_AO[NCHAN_AO_1608GX][2])
 {
   /*
-    Builds a lookup table of calibration coefficents to translate values into voltages:
+    Builds a lookup table of calibration coefficients to translate values into voltages:
     corrected value = value*table[VDAC#][0] + table[VDAC][1]
   */
 
@@ -387,7 +387,7 @@ void usbAInScanStart_USB1608G(libusb_device_handle *udev, usbDevice1608G *usb160
 
   struct AInScan_t {
     uint32_t count;        // The total number of scans to perform (0 for continuous scan)
-    uint32_t retrig_count; // The numer of scans to perform for each trigger in retrigger mode.
+    uint32_t retrig_count; // The number of scans to perform for each trigger in retrigger mode.
     uint32_t pacer_period; // The pacer timer period value. (0 for AI_CLK_IN).
     uint8_t packet_size;   // Number of samples - 1 to transfer at a time.
     uint8_t options;    /* bit 0:  1 = burst mode
@@ -713,7 +713,7 @@ void usbAOutScanStart_USB1608GX_2AO(libusb_device_handle *udev, uint32_t count, 
                   bit 2: reserved
                   bit 3: reserved
                   bit 4: 1 = use trigger
-                  bit 5: 1 = retirgger mode, 0 = normal trigger
+                  bit 5: 1 = retrigger mode, 0 = normal trigger
 		  bit 6: reserved
 		  bit 7: reserved
     Notes:
@@ -746,7 +746,7 @@ void usbAOutScanStart_USB1608GX_2AO(libusb_device_handle *udev, uint32_t count, 
     is only accepted if there is room in the FIFO.  Output data bay be
     sent to the FIFO before the start of the scan, and the FIFO is
     cleared when the AOutScanClearFIFO command is received.  The scan
-    will not begin until the AOutScanStart command is sent (and outupt
+    will not begin until the AOutScanStart command is sent (and output
     data is in the FIFO).  Data will be output until reaching the
     specified number of scans (in single execution mode) or an
     AOutScanStrop command is sent.

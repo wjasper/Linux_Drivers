@@ -52,7 +52,7 @@
 #define SET_TRIGGER      (0x42) // Configure external trigger
 #define SET_SYNC         (0x43) // Configure sync input/output
 #define GET_STATUS       (0x44) // Get device status
-#define SET_CAL          (0x45) // Set calibaration output
+#define SET_CAL          (0x45) // Set calibration output
 #define GET_ALL          (0x46) // Get all analog and digital input values
 
 #define PREPARE_DOWNLOAD (0x50) // Prepare for program memory download
@@ -1055,7 +1055,7 @@ void usbReadMemory_USB1208FS( libusb_device_handle *udev, uint16_t address, uint
   /* This command reads data from the configuration memory (EEPROM.) All of the memory may be read
 
      Addresses 0x000 - 0x07F are reserved for firmware data
-     Addresses 0x080 - 0x3FF are available for use as calibraion or user data
+     Addresses 0x080 - 0x3FF are available for use as calibration or user data
 
      address: the start address for the read.
      count:  the number of bytes to read (62 max)

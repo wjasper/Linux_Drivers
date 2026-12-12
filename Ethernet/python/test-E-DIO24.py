@@ -38,7 +38,7 @@ def main():
   # Open the device
   device[0].mccOpenDevice()
 
-  # initalize the class
+  # initialize the class
   edio24 = E_DIO24(device[0])
 
   while True:

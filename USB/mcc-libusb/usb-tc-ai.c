@@ -266,7 +266,7 @@ uint8_t usbGetStatus_USBTC_AI(hid_device *hid)
     Status byte:
       bits [0:5] calibration progress:  0 = no calibration in progress or calibration complete
                                         other values indicate the progress of calibration, increasing sequentially.
-      bit 6      calibratation type in progress
+      bit 6      calibration type in progress
                                         0 = temperature calibration; 1 = voltage calibration
       bit 7      calibration error status
                                         0 = no error; 1 = error
@@ -531,7 +531,7 @@ void usbCalibrate_USBTC_AI(hid_device *hid, uint8_t type)
     (calibrate abort) will be ignored.  After a calibration is aborted, usbGetStatus will
     indicate a calibration error until a new calibration is started.  Once voltage calibration
     has been completed successfully, the calibration path location in the isolated
-    microcontroller's EEPROM will be  updatated to indicate which path was used for the most
+    microcontroller's EEPROM will be  updated to indicate which path was used for the most
     recent calibration.
   */
   uint8_t steps[2];
@@ -718,7 +718,7 @@ void usbGetCalSteps_USBTC_AI(hid_device *hid, uint8_t steps[2])
   /*
     This command returns the number of steps in the calibration sequence for both temperature
     and voltage calibration.  Both calibration routines start with a sequence number 1 and this
-    command returns the last number in the seqence.
+    command returns the last number in the sequence.
   */
 
   struct calSteps_t {
@@ -771,8 +771,8 @@ void usbConfigAlarm_USBTC_AI(hid_device *hid, uint8_t number, uint8_t in_options
     uint8_t number;       // alarm number to configure
     uint8_t in_options;   // input options
     uint8_t out_options;  // output options
-    uint8_t value_1[4];   // threashold value 1 for the alarm
-    uint8_t value_2[4];   // threashold value 2 for the alarm
+    uint8_t value_1[4];   // threshold value 1 for the alarm
+    uint8_t value_2[4];   // threshold value 2 for the alarm
   } configAlarm;
 
   configAlarm.reportID = CONFIG_ALARM;
@@ -796,8 +796,8 @@ void usbGetAlarmConfig_USBTC_AI(hid_device *hid, uint8_t number, uint8_t *in_opt
     uint8_t reportID;
     uint8_t in_options;   // input options
     uint8_t out_options;  // output options
-    uint8_t value_1[4];   // threashold value 1 for the alarm
-    uint8_t value_2[4];   // threashold value 2 for the alarm
+    uint8_t value_1[4];   // threshold value 1 for the alarm
+    uint8_t value_2[4];   // threshold value 2 for the alarm
   } alarmConfig;
 
   arg.reportID = GET_ALARM_CONFIG;

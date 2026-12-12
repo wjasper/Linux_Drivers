@@ -126,7 +126,7 @@
 typedef struct BOARD_REC {
   int busy;            /* busy = TRUE, free = FALSE              */
   int irq;             /* board irq                              */
-  int useCounter;      /* counts the nubmer of freq counters     */
+  int useCounter;      /* counts the number of freq counters     */
   u16 base1;           /* Base address region 1                  */
   u16 base2;           /* Base address region 2                  */
   u16 gateInterval;    /* time in ms that the counter will count */

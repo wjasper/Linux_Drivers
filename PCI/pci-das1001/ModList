@@ -9,7 +9,7 @@
 
 08-12-2009/15:00  --wjj--
   added sub version numbers for 2.6.X for kernel releases in a2dc.c
-  modfied device_create to add extra argument
+  modified device_create to add extra argument
   changed nopage method to fault method
 
 09-6-2007/11:00 --wjj--
@@ -40,6 +40,6 @@
   to A/D buffer.
 
 11-12-2003/10:00 --wjj--
-  Add 30 usec dealy after reading FIFO in SoftRead to reduce noise jitter.
+  Add 30 usec delay after reading FIFO in SoftRead to reduce noise jitter.
   Added mmap method to memory map buffer to user space
   Added non blocking read and associated ioctl calls.

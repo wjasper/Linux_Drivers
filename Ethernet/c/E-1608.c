@@ -75,7 +75,7 @@ void buildGainTableAOut_E1608(DeviceInfo_E1608 *device_info)
 bool DIn_E1608(DeviceInfo_E1608 *device_info, uint8_t *value)
 {
   /* This command reads the current state of the DIO pins.  A 0 in a
-     bit position indicates the correspoing pin is reading a low
+     bit position indicates the corresponding pin is reading a low
      state, and a 1 indicates a high state.
   */
 
@@ -428,7 +428,7 @@ bool AInScanStart_E1608(DeviceInfo_E1608 *device_info, uint32_t nScan, double fr
      The pacer rate is set by an internal 32-bit timer running at a
      base rate of 80 MHz.  The timer is controlled by pacer_period.
      This value is the period of the scan and the A/D is clocked at
-     this rate.  A pulse will be ouput at the AICKO pin at every
+     this rate.  A pulse will be output at the AICKO pin at every
      pacer_period interval.  The equation for calculating
      tracer_period is:
 
@@ -436,7 +436,7 @@ bool AInScanStart_E1608(DeviceInfo_E1608 *device_info, uint32_t nScan, double fr
 
      If pacer_period is set to 0, the device does not generate an A/D
      clock.  It uses the AICKI pin as an input and the user must
-     provice the pacer source.  The A/D acquires data on every rising
+     provide the pacer source.  The A/D acquires data on every rising
      edge of the pacer clock: the maximum allowable input frequency is
      250 kHz.
 
@@ -463,7 +463,7 @@ bool AInScanStart_E1608(DeviceInfo_E1608 *device_info, uint32_t nScan, double fr
 
      The external trigger may be used to start the scan.  If enabled,
      the device will wait until the appropriate trigger condition is
-     detected then betgin sampling data at the specified rate.  No
+     detected then begin sampling data at the specified rate.  No
      data will be available until the trigger is detected.
 
      nScan:      The total number of scans to acquire, 0 for continuous scan
@@ -892,7 +892,7 @@ bool AOut_E1608(DeviceInfo_E1608 *device_info, uint8_t channel, uint16_t value)
 
 bool BlinkLED_E1608(DeviceInfo_E1608 *device_info, unsigned char count)
 {
-  // This comman will blink the device power LED "count" times.
+  // This command will blink the device power LED "count" times.
 
   int sock = device_info->device.sock;
   unsigned char buffer[64];
@@ -1447,7 +1447,7 @@ bool UserMemoryW_E1608(DeviceInfo_E1608 *device_info, uint16_t address, uint16_t
   /* This command writes the nonvolatile user memory.  The user memory
      is 1024 bytes (address 0 - 0x3ff). The amount of data to be
      written is inferred from the frame count - 2.  The maximum that
-     can be writtenin one transfer is 512 bytes.
+     can be written in one transfer is 512 bytes.
   */
 
   int sock = device_info->device.sock;
@@ -1569,7 +1569,7 @@ bool SettingsMemoryW_E1608(DeviceInfo_E1608 *device_info, uint16_t address, uint
   /* This command writes the nonvolatile settings memory.  The settings memory
      is 512 bytes (address 0 - 0x1ff). The amount of data to be
      written is inferred from the frame count - 2.  The maximum that
-     can be writtenin one transfer is 512 bytes.The settings will be implemented
+     can be written in one transfer is 512 bytes.The settings will be implemented
      after a device reset.
   */
 
@@ -1699,13 +1699,13 @@ bool BootloaderMemoryW_E1608(DeviceInfo_E1608 *device_info, uint16_t address, ui
      code and 0x1FC00000 - 0x1FC01FFF for C startup code and
      interrupts.  Writes outside these ranges are ignored.  The
      bootloader memory is write protected and must be unlocked in
-     order to write the memory.  The unlock proceedure is to write the
+     order to write the memory.  The unlock procedure is to write the
      unlock code 0xAA55 to address 0xFFFFFFFE.  Writes to the entire
      memory range are then possible.  Write any other value to address
      0xFFFFFFFE to lock the memory after writing.
 
      The FLASH memory must be erased prior to programming.  A bulk
-     erase is perfomred by writing 0xAA55 to address 0x80000000 after
+     erase is performed by writing 0xAA55 to address 0x80000000 after
      unlocking the memory for write.  The bulk erase will require
      approximately 150ms to complete.  Once the erase is complete, the
      memory may be written; however, the device will not be able to
@@ -1713,9 +1713,9 @@ bool BootloaderMemoryW_E1608(DeviceInfo_E1608 *device_info, uint16_t address, ui
      reset until the bootloader is completely written and verified
      using readBootloaderMemory_E1608().
 
-     The writes are perfomred on 4-byte boundaries internally and it
+     The writes are performed on 4-byte boundaries internally and it
      is recommended that the output data be sent in the same manner.
-     The amount of data to be written is inferred frolm the frame
+     The amount of data to be written is inferred from the frame
      count - 2.
   */
 

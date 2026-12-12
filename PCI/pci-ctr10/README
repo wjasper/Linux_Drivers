@@ -87,7 +87,7 @@ Building and installing the driver:
 6. Copy the file 61-mcc.rules to /etc/udev/rules.d
    (or 60-mcc.rules for 2.6 kernel).
 
-   or inlcude the following rules:
+   or include the following rules:
 
 #Enable non-root access to pci devices
 SUBSYSTEM=="ctr10",      KERNEL=="ctr[0-9]_*",    NAME="ctr10/%k",      MODE="666"
@@ -147,7 +147,7 @@ The driver is a stright Linux implementation based loosly on the DOS
 driver for this board by ComputerBoards.  Each minor number
 corresponds to a given counter.  There are five counters on the 9513,
 so minor number 1 corresponds to counter 1, minor number 2 to counter
-etc.  Minor number 0 correstponds to the 8 digital I/O bits on the
+etc.  Minor number 0 corresponds to the 8 digital I/O bits on the
 board.
 
 -------------------------------------------------------------------------

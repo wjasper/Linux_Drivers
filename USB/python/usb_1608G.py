@@ -751,7 +751,7 @@ class usb1608G(mccUSB):
   def TimerParamsR(self):
     """
     This command reads/writes all timer parameters in one call.
-    See the individual command descriptions for futher information
+    See the individual command descriptions for further information
     on each parameter.
     """
     request_type = (DEVICE_TO_HOST | VENDOR_TYPE | DEVICE_RECIPIENT)
@@ -1192,7 +1192,7 @@ class usb_1608GX_2AO(usb1608G):
                   bit 2: 1 = reserved
                   bit 3: 1 = reserved
                   bit 4: 1 = use trigger
-                  bit 5: 1 = retirgger mode, 0 = normal trigger
+                  bit 5: 1 = retrigger mode, 0 = normal trigger
 		  bit 6: reserved
 		  bit 7: reserved
     Notes:
@@ -1225,7 +1225,7 @@ class usb_1608GX_2AO(usb1608G):
     is only accepted if there is room in the FIFO.  Output data bay be
     sent to the FIFO before the start of the scan, and the FIFO is
     cleared when the AOutScanClearFIFO command is received.  The scan
-    will not begin until the AOutScanStart command is sent (and outupt
+    will not begin until the AOutScanStart command is sent (and output
     data is in the FIFO).  Data will be output until reaching the
     specified number of scans (in single execution mode) or an
     AOutScanStrop command is sent.

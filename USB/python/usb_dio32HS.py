@@ -72,7 +72,7 @@ class usb_dio32HS(mccUSB):
   IN_BULK_FLUSH        = 0x23  # Flush the input Bulk pipe
   OUT_SCAN_START       = 0x24  # Start output scan
   OUT_SCAN_STOP        = 0x25  # Stop output scan
-  OUT_SCAN_CLEAR_FIFO  = 0x26  # Clear data in the ouptut FIFO
+  OUT_SCAN_CLEAR_FIFO  = 0x26  # Clear data in the output FIFO
 
   # Memory Commands
   MEMORY               = 0x30  # Read/Write EEPROM

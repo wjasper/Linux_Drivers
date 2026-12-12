@@ -103,7 +103,7 @@ class usb_dioSS:      # solid state relays
 
   def MemRead(self, address, count):
     """
-    This command reads data from the configuration memeory (EEPROM).
+    This command reads data from the configuration memory (EEPROM).
     All of the memory may be read.  The USB hub chip EEPROM may be read
     and its address range is 0x0400-0x04FF.
     """
@@ -231,7 +231,7 @@ class usb_dioSS:      # solid state relays
   def WriteSerial(self, serial):
     """
     This command sends a new serial number to the device.  The serial number consists
-    of 8 bytes, typically ASCII numberic or hexadecimal digits (i.e. "00000001").
+    of 8 bytes, typically ASCII numeric or hexadecimal digits (i.e. "00000001").
     Note: The new serial number will be programmed but not used until hardware reset.
     """
     self.h.write(self.WRITE_SERIAL,serial[0:8])

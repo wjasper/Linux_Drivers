@@ -73,7 +73,7 @@ Building and installing the driver:
 6. Copy the file 61-mcc.rules to /etc/udev/rules.d,
    (or 60-mcc.rules for the older 2.6 kernel).
 
-   or inlcude the following rule:
+   or include the following rule:
 
 #Enable non-root access to pci devices
 SUBSYSTEM=="dda0x-16", KERNEL=="da[0-9]_[0-7]", NAME="dda0x-16/%k", MODE="666"

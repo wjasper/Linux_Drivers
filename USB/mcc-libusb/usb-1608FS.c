@@ -51,7 +51,7 @@
 #define SET_TRIGGER      (0x42) // Configure external trigger
 #define SET_SYNC         (0x43) // Configure sync input/output
 #define GET_STATUS       (0x44) // Get device status
-#define SET_CAL          (0x45) // Set calibaration output
+#define SET_CAL          (0x45) // Set calibration output
 #define GET_ALL          (0x46) // Get all analog and digital input values
 
 #define PREPARE_DOWNLOAD (0x50) // Prepare for program memory download
@@ -65,7 +65,7 @@
 
 void usbBuildCalTable_USB1608FS(libusb_device_handle *udev, Calibration_AIN table_AIN[NGAINS_USB1608FS][NCHAN_USB1608FS])
 {
-  /* Builds a lookup table of calibration coefficents to translate values into voltages:
+  /* Builds a lookup table of calibration coefficients to translate values into voltages:
        voltage = value*table[gain#][chan#][0] + table[gain#][chan#][1]
      only needed for fast lookup.
   */
@@ -1050,7 +1050,7 @@ int usbWriteMemory_USB1608FS(libusb_device_handle *udev, uint16_t address, uint8
 {
   /* 
     This command writes to the non-volatile EEPROM memory on the
-    device. The non-volatile memory is used to store clibration
+    device. The non-volatile memory is used to store calibration
     coefficients, system information, and user data. 
 
     Locations 0x000-0x07F are reserved for firmware and my not be written.

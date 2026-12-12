@@ -1,7 +1,7 @@
 ##############################################################################
 #	Makefile for building:
 #
-#		adc.o:    PCI-DAS1000 A/D adapater Linux loadable module.
+#		adc.o:    PCI-DAS1000 A/D adapter Linux loadable module.
 #		test-das1602:   Program to test adc module
 #
 #               Copyright (C) 2003

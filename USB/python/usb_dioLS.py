@@ -84,7 +84,7 @@ class usb_dioLS:   # HID LS dio devices
       print('DIn: error in reading.')
 
     if port == self.DIO_PORTC_HI :
-      value[0] >>= 4    # value of uppper nibble
+      value[0] >>= 4    # value of upper nibble
 
     if port == self.DIO_PORTC_LOW :
       value[0] &= 0xf    # value of lower nibble
@@ -157,7 +157,7 @@ class usb_dioLS:   # HID LS dio devices
 
   def MemRead(self, address, count):
     """
-    This command reads data from the configuration memeory (EEPROM).
+    This command reads data from the configuration memory (EEPROM).
     """
     if (count > 8):
       raise ValueError('MemRead: max count is 8')

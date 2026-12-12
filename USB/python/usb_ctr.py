@@ -1000,7 +1000,7 @@ class usb_ctr(mccUSB):
   def TimerParamsR(self, timer):
     """
     This command reads/writes all timer parameters in one call.
-    See the individual command descriptions for futher information
+    See the individual command descriptions for further information
     on each parameter.
     """
     if timer < 0 or timer >= self.NTIMER:

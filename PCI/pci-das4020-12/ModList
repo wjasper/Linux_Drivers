@@ -6,7 +6,7 @@
 
 08-12-2009/15:00  --wjj--
   added sub version numbers for 2.6.X for kernel releases in a2dc.c
-  modfied device_create to add extra argument
+  modified device_create to add extra argument
   changed nopage method to fault method
 
 06-16-2008/12:30 --wjj--
@@ -104,7 +104,7 @@ Changes in a2dc_2_6.c
 
 11-13-2002/10:00 --wjj--
   Added support for multiple boards.
-  Using PCI hotpluggable interface.
+  Using PCI hot-pluggable interface.
 
 11-08-2002/9:30  --wjj--
   There is a timing problem in soft_conversion when polling HW_STAT_REG.

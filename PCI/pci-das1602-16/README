@@ -83,7 +83,7 @@ Note:   The driver tries to install itself in /lib/modules/`uname -r`/kernel/dri
 6. Copy the file 61-mcc.rules to /etc/udev/rules.d,
    (or 60-mcc.rules for the older 2.6 kernel).
 
-   or inlcude the following rules:
+   or include the following rules:
 
 #Enable non-root access to pci devices
 SUBSYSTEM=="das1602-16", KERNEL=="ad[0-9]_*",     NAME="das1602-16/%k", MODE="666"
@@ -294,7 +294,7 @@ The following ioctl() functions have been implemented:
 14. ioctl(fd, ADC_BURST_MODE, True/False);
     True = Enable Burst Mode
     Channel-to-channel skew is the result of multiplexing the A/D inputs
-    and is defined as the time between consecutive samples.  For examle,
+    and is defined as the time between consecutive samples.  For example,
     if four channels are sampled at a rate of 1 KHz per channel, the
     channel skew is 250 us ( 1 ms / 4).  Burst mode minimized channel-to-
     channel skew by clocking the A/D at the maximum rate between successive
@@ -340,7 +340,7 @@ The following ioctl() functions have been implemented:
 22. ioctl(fd, DAC_RECYCLE, True/False);
     When set to true (1) , after all the values in the DAC buffer
     have been written, the driver will start over and keep
-    repeating.  It will do this indefinitiely until 
+    repeating.  It will do this indefinitely until 
     ioctl(fd, DAC_RECYCLE, 0);  is sent.  Note that this command
     may lock the board from further DAC or ADC calls!
 

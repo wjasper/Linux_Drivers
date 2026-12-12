@@ -101,7 +101,7 @@ int main (int argc, char **argv)
 
   device.udev = udev;    // keep local copy of the usb device
 
-  // intialize the timers
+  // initialize the timers
   for (i = 0; i < NTIMER_1808; i++) {
     device.timerParameters[i].timer = i;
     device.timerParameters[i].period = rint(BASE_CLOCK/1000. - 1.);             // set to 1kHz default

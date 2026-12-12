@@ -120,7 +120,7 @@ typedef struct BOARD_REC {
   u32 base1;                 // Base1 address of ADC board
   u32 base2;                 // Base2 address of ADC board
   u32 base3;                 // Base3 address of ADC board
-  int irq;                   // IRQ inturrepts
+  int irq;                   // IRQ interrupts
   int busyRead;              // busy = TRUE, free = FALSE
   int WordsToRead;           // Words left to read in the DAQ
   int nChannels;             // Number of Channels (8 or 16).
@@ -134,7 +134,7 @@ typedef struct BOARD_REC {
   u16 ADC_ctr1;              // ADC Pacer Lower Counter
   u16 ADC_ctr2;              // ADC Pacer Upper Counter
   u32 buf_phy_size;          // size in bytes of the buffer for this board
-  u16 *buf_virt_addr;        // virtual kernal (cpu) address of dma buffer
+  u16 *buf_virt_addr;        // virtual kernel (cpu) address of dma buffer
   u16 *ADC_KernBuffPtr;      // pointer into the data buffer array
   u8 nSpare0;                // INTCSR_REG     (base3+0x4)
   u8 nSpare1;                // PACER_CLK_REG  (base3+0x5)
@@ -182,7 +182,7 @@ typedef struct BOARD_REC {
 /***********************************************************************************
 * INTCSR_REG      base3 + 0x4    ADC Interrupt Status and Control Register         *
 ************************************************************************************/
-#define INTSEL0     0x1  /* Used to select the source of the interupt.             */
+#define INTSEL0     0x1  /* Used to select the source of the interrupt.             */
 #define INTSEL1     0x2
 #define EOA_INT_SEL 0x4  /* 1=Interupt at end of acquisition, 0=no interrupt       */
 #define EOA2        0x8  /* 1=the residual # of samples have been written to the FIFO

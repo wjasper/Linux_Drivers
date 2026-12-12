@@ -1,7 +1,7 @@
 ##############################################################################
 #	Makefile for building:
 #
-#		adc.o:    PCI-DAS1602-16 A/D adapater Linux loadable module.
+#		adc.o:    PCI-DAS1602-16 A/D adapter Linux loadable module.
 #		test-das1602:   Program to test adc module
 #
 #               Copyright (C) 1997 - 2012

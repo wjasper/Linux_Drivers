@@ -90,7 +90,7 @@ static const double CJCGradients[32] =
 void usbBuildGainTable_USB2416(libusb_device_handle *udev, double table[NGAINS_2416][2])
 {
   /*
-    Builds a lookup table of calibration coefficents to translate values into voltages:
+    Builds a lookup table of calibration coefficients to translate values into voltages:
          voltage = value*table[gain#][0] + table[gain#][1]
     only needed for fast lookup.
   */
@@ -113,7 +113,7 @@ void usbBuildGainTable_USB2416(libusb_device_handle *udev, double table[NGAINS_2
 void usbBuildGainTable_USB2416_4AO(libusb_device_handle *udev, double table_AO[NCHAN_AO_2416][2])
 {
   /*
-    Builds a lookup table of calibration coefficents to translate values into voltages:
+    Builds a lookup table of calibration coefficients to translate values into voltages:
        corrected value = value*table[VDAC#][0] + table[VDAC][1]
   */
 
@@ -345,7 +345,7 @@ void usbAInScanQueueWrite_USB2416(libusb_device_handle *udev, AInScanQueue *queu
 {
   /*
     This command reads or writes the analog input scan channel queue.  The
-    queue may have a maximum of 64 entries.  The queue can not be mondified
+    queue may have a maximum of 64 entries.  The queue can not be modified
     during an AInScan.
 
    The minimum pacer period can be calculated from the queue data.  The formula is:
@@ -440,7 +440,7 @@ void usbAInScanStart_USB2416(libusb_device_handle *udev, double frequency, uint1
     This command will result in a bus stall if usbAInScan is currently
     running.
     The sample rate is set by an internal incrementing timer running
-    at a base rate of 50 kHz.  The timer is controllered by
+    at a base rate of 50 kHz.  The timer is controlled by
     pacer_period.  The timer will be reset and samples acquired when
     its value equals pacer_period.  The equation for calculating
     paercer_period is:
@@ -541,7 +541,7 @@ void usbAOutScanStop_USB2416_4AO(libusb_device_handle *udev)
 
 uint8_t  usbAOutScanStatus_USB2416_4AO(libusb_device_handle *udev, uint16_t *depth)
 {
-  /*  This comamnd reads the status of the analog output scan:
+  /*  This command reads the status of the analog output scan:
       depth: the number of samples currently in the FIFO (max 1024)
       status: bit 0: 1 = scan running
               bit 1: 1 = scan underrun
@@ -874,7 +874,7 @@ void usbTCCalMeasure(libusb_device_handle *udev, uint8_t value)
 {
   /* The command will enable measurement of the TC cal source
      value: 0: normal operation
-            1: TC cal source measurment mode (JP3)
+            1: TC cal source measurement mode (JP3)
   */
   uint8_t requesttype = (HOST_TO_DEVICE | VENDOR_TYPE | DEVICE_RECIPIENT);
   libusb_control_transfer(udev, requesttype, TC_CAL, 0x0, 0x0, (unsigned char *) &value, sizeof(value), HS_DELAY);

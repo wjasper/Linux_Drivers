@@ -29,7 +29,7 @@ def toContinue():
     return False
   
 def main():
-  # initalize the class
+  # initialize the class
   try:
     usb1616FS = usb_1616FS()
   except:

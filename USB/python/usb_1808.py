@@ -157,7 +157,7 @@ class usb1808(mccUSB):
   BLINK_LED            = 0x41  # Causes the LED to blink
   RESET                = 0x42  # Reset the device
   TRIGGER_CONFIG       = 0x43  # External trigger configuration
-  PATTERN_DETECT_CONF  = 0x44  # Pattern detection triger configuration
+  PATTERN_DETECT_CONF  = 0x44  # Pattern detection trigger configuration
   SERIAL               = 0x48  # Read/Write USB Serial Number
 
   # FPGA Configuration Commands
@@ -493,7 +493,7 @@ class usb1808(mccUSB):
     count:          the total number of scans to perform (0 for continuous scan)
     retrig_count:   the number of scans to perform fro each trigger in retrigger mode
     pacer_period:   pacer timer period value (0 for external clock)
-    packet_size:    number of samples to transfer from defice FIFO at a time
+    packet_size:    number of samples to transfer from device FIFO at a time
     options:        bit field that controls various options
                 bit 0: 1 = use external trigger
                 bit 1: 1 = use Pattern Detection trigger
@@ -798,7 +798,7 @@ class usb1808(mccUSB):
     frequency:    pacer frequency (0 for AO_CLK_IN) 0.23 Hz < frequency < 125 kHz
     options:      bit 0: 1 = use external trigger
                   bit 1: 1 = use Pattern Detection trigger
-                  bit 2: 1 = retirgger mode, 0 = normal trigger
+                  bit 2: 1 = retrigger mode, 0 = normal trigger
                   bit 3: reserved
                   bit 4: reserved
                   bit 5: reserved
@@ -834,7 +834,7 @@ class usb1808(mccUSB):
     is only accepted if there is room in the FIFO.  Output data may be
     sent to the FIFO before the start of the scan, and the FIFO is
     cleared when the AOutScanClearFIFO command is received.  The scan
-    will not begin until the AOutScanStart command is sent (and outupt
+    will not begin until the AOutScanStart command is sent (and output
     data is in the FIFO).  Data will be output until reaching the
     specified number of scans (in single execution mode) or an
     AOutScanStop command is sent.
@@ -1175,14 +1175,14 @@ class usb1808(mccUSB):
     Note that the value for pulseWidth should always be smaller than
     the value for the period register or you may get unexpected
     results.  This results in a minimum allowable value for period of
-    1, which sets the maximm freqauency to 100MHz/2 (50MHz).
+    1, which sets the maximum frequency to 100MHz/2 (50MHz).
 
-    The timer has a 32-bit pulse width register.  The width of the ouput pulse isset to 
+    The timer has a 32-bit pulse width register.  The width of the output pulse isset to 
 
         pulse width = (pulseWidth + 1) / 100MHz
 
     Noe tht the value for pulseWidth should always be smaller than
-    the value for the period register or you may get unexpted
+    the value for the period register or you may get unexpected
     results.
 
     The number of output pulses can be controlled with the Count
@@ -1373,7 +1373,7 @@ class usb1808(mccUSB):
     AInScanStart command to utilize this feature.
 
     value:   the pattern on which to trigger
-    mask:    these bits will mask the inputs such taht only bits set to 1 here wil be compared to the pattern.
+    mask:    these bits will mask the inputs such that only bits set to 1 here wil be compared to the pattern.
     options: bit field that controls various options
              bit 0:    Reserved
              bit 1-2:  00 = Equal to Pattern

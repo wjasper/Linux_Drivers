@@ -23,7 +23,7 @@
  *
  *   Documentation:
  *       Register Map for the PCIM-DDA06/16
- *       Document revison 1, June 2005
+ *       Document revision 1, June 2005
  *       (508) 946-5100  www.mccdaq.com
  *       
  *       PLX Technology

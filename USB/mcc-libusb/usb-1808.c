@@ -48,7 +48,7 @@
 /* Analog Output Commands  */
 #define AOUT              (0x18) // Asynchronously write analog output channel
 #define AOUT_SCAN_CONFIG  (0x19) // Read/write output scan queue 
-#define AOUT_SCAN_START   (0x1A) // Start analog ouput scan
+#define AOUT_SCAN_START   (0x1A) // Start analog output scan
 #define AOUT_SCAN_STOP    (0x1B) // Stop analog output scan
 #define AOUT_CLEAR_FIFO   (0x1C) // Clear data in analog output FIFO
 
@@ -422,7 +422,7 @@ int usbAInScanStart_USB1808(libusb_device_handle *udev, uint32_t count, uint32_t
 
     struct AInScan_t {
     uint32_t count;        // The total number of scans to perform (0 for continuous scan)
-    uint32_t retrig_count; // The numer of scans to perform for each trigger in retrigger mode.
+    uint32_t retrig_count; // The number of scans to perform for each trigger in retrigger mode.
     uint32_t pacer_period; // The pacer timer period value. (0 for external clock)
     uint8_t packet_size;   // Number of samples - 1 to transfer at a time.
     uint8_t options;    /* bit 0:  1 = use external trigger
@@ -575,7 +575,7 @@ void usbAInScanClearFIFO_USB1808(libusb_device_handle *udev)
 
 void usbAInBulkFlush_USB1808(libusb_device_handle *udev, uint8_t count)
 {
-  /* This command clears the input Bulk pipe a nubmer of times */
+  /* This command clears the input Bulk pipe a number of times */
   
   uint8_t requesttype = (HOST_TO_DEVICE | VENDOR_TYPE | DEVICE_RECIPIENT);
   libusb_control_transfer(udev, requesttype, AIN_BULK_FLUSH, count, 0x0, NULL, 0x0, HS_DELAY);
@@ -1057,14 +1057,14 @@ int usbTimerParametersW_USB1808(libusb_device_handle *udev, TimerParams *timerPa
     Note that the value for pulseWidth should always be smaller than
     the value for the period register or you may get unexpected
     results.  This results in a minimum allowable value for period of
-    1, which sets the maximm freqauency to 100MHz/2 (50MHz).
+    1, which sets the maximum frequency to 100MHz/2 (50MHz).
 
-    The timer has a 32-bit pulse width register.  The width of the ouput pulse isset to 
+    The timer has a 32-bit pulse width register.  The width of the output pulse isset to 
 
         pulse width = (pulseWidth + 1) / 100MHz
 
     Noe tht the value for pulseWidth should always be smaller than
-    the value for the period register or you may get unexpted
+    the value for the period register or you may get unexpected
     results.
 
     The number of output pulses can be controlled with the Count
@@ -1159,7 +1159,7 @@ void usbBlink_USB1808(libusb_device_handle *udev, uint8_t count)
 void usbReset_USB1808(libusb_device_handle *udev)
 {
   /* 
-     The function causes the defice to perform a reset.  The device
+     The function causes the device to perform a reset.  The device
      disconnects from the USB bus and resets its microcontroller.
   */
 
@@ -1201,7 +1201,7 @@ int usbPatternDetectConfigW_USB1808(libusb_device_handle *udev, uint8_t value, u
   /*
     This function configures the Pattern Detection trigger. Once the
     trigger is received, the Scan will proceed as configured.  The
-    "use Pattern Detection trigger " opiton must be used in the
+    "use Pattern Detection trigger " option must be used in the
     InScanStart command to utilize this feature.
 
     value: the pattern on which to trigger 

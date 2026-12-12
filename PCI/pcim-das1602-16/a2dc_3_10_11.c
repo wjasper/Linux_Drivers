@@ -271,7 +271,7 @@ static int das1602_init_one(struct pci_dev *pdev, const struct pci_device_id *en
     goto err_out_1;
   }
 
-  /* Reset FIFO interrupts and disable all interupts */
+  /* Reset FIFO interrupts and disable all interrupts */
   lReg = inl(INTCSR_ADDR);
   lReg &= ~(PLX_INTE | PLX_PCIINT);
   outl(lReg, INTCSR_ADDR);
@@ -532,7 +532,7 @@ static int das1602_open(struct inode *iNode, struct file *filePtr)
     ChanADC[board][chan].hiChan = chan;
     ChanADC[board][chan].burstMode = FALSE;
 
-    /* Reset FIFO interrupts and disable all A/D interupts */
+    /* Reset FIFO interrupts and disable all A/D interrupts */
     spin_lock_irqsave(&das1602_lock, flags);
     BoardData[board].nSpare0 = 0x0;
     spin_unlock_irqrestore(&das1602_lock, flags);
@@ -976,7 +976,7 @@ static long das1602_ioctl(struct file *filePtr, unsigned int cmd, unsigned long 
 	#endif
 	break;
       case ADC_SET_ACQ_TYPE:
-	/* only allow continusous type in PACER_CLOCK mode */
+	/* only allow continuous type in PACER_CLOCK mode */
 	if ((ChanADC[board][chan].pacerSource == ADC_PACER_CLOCK) && (arg == ADC_ACQ_CONTINUOUS)) {
 	  BoardData[board].ADC_acqtype = ADC_ACQ_CONTINUOUS;
 	  BoardData[board].rb_init = 1;
@@ -1588,7 +1588,7 @@ static void LoadCounter0(u32 value, BoardRec *boardRecPtr)
       printk("LoadCounter0: load value %#x into Counter 0.\n", value);
   #endif
 
-  /* the mode is in the thrid byte */
+  /* the mode is in the third byte */
   mask = 0xff & (value >> 16);
   mask += C0+LSBFIRST;
   outb_p(mask, COUNTER_CONTROL); 
@@ -1780,7 +1780,7 @@ static int PacerRead(ADC_ChanRec *chanRec, BoardRec* boardRecPtr, struct file *r
   }
 
   /* Prepare global data for parameterless interrupt handler */
-  boardRecPtr->ADC_CurrChan = chanRec;      // pass chanel number to global
+  boardRecPtr->ADC_CurrChan = chanRec;      // pass channel number to global
 
   if ((boardRecPtr->ADC_acqtype == ADC_ACQ_NORMAL) ||
       ((boardRecPtr->ADC_acqtype == ADC_ACQ_CONTINUOUS) && boardRecPtr->rb_init)) {

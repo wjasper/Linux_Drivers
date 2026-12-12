@@ -353,7 +353,7 @@ static int das1002_init_one(struct pci_dev *pdev, const struct pci_device_id *en
 
   BoardData[NumBoards].nonBlockFile = NULL;
 
-  /* Reset FIFO interrupts and disable all interupts */
+  /* Reset FIFO interrupts and disable all interrupts */
   wReg = (ADFLCL | INTCL | EOACL);
   BoardData[NumBoards].nSpare0 = 0x0;
   outw(wReg, IRQ_REG);
@@ -513,7 +513,7 @@ static int das1002_open(struct inode *iNode, struct file *filePtr)
     ChanADC[board][chan].hiChan = chan;
     ChanADC[board][chan].pretrigCount = 0;                      /* turn pretrigger off         */
 
-    /* Reset FIFO interrupts and disable all A/D interupts */
+    /* Reset FIFO interrupts and disable all A/D interrupts */
     wReg = (ADFLCL | INTCL | EOACL);
     spin_lock_irqsave(&das1002_lock, flags);
     BoardData[board].nSpare0 &= ~(EOAIE | INTE);
@@ -666,7 +666,7 @@ static ssize_t das1002_read(struct file *filePtr, char *buf, size_t count, loff_
       BoardData[board].busyRead = TRUE;
     }
 
-    /* Set up configuration and load calibration coefficeints */
+    /* Set up configuration and load calibration coefficients */
 
     if ( (ChanADC[board][chan].count = count) > BoardData[board].buf_phy_size ) {
         printk("das1002_read(): requesting too large a count size.\n");
@@ -1011,7 +1011,7 @@ static long das1002_ioctl(struct file *filePtr, unsigned int cmd, unsigned long 
         SetTrigger(arg, &ChanADC[board][chan]);
         break;
       case ADC_PRETRIG:
-        /* sets up the borad for pre-trigger.  The PretrigCount value must
+        /* sets up the board for pre-trigger.  The PretrigCount value must
            be less than 32768 and also less than TotalCount - 512.
         */
         if ( arg >= 32768 ) {
@@ -1399,13 +1399,13 @@ static void pci_das1002_AD_HalfFullInt(BoardRec *boardRecPtr)
     boardRecPtr->ADC_KernBuffPtr += PACKETSIZE;
     boardRecPtr->WordsToRead -= PACKETSIZE;
     if (boardRecPtr->WordsToRead < 2*PACKETSIZE && boardRecPtr->WordsToRead > PACKETSIZE) {
-      boardRecPtr->nSpare2 |= ARM;             /* Arm the resisual at next ADHF */
+      boardRecPtr->nSpare2 |= ARM;             /* Arm the residual at next ADHF */
       outw(boardRecPtr->nSpare2,  TRIG_REG);
     }
   } else if (boardRecPtr->WordsToRead < 2*PACKETSIZE && boardRecPtr->WordsToRead > PACKETSIZE) {
     if ( !(boardRecPtr->nSpare2 & ARM)) {
       boardRecPtr->nSpare2 |=  ARM | FFM0;
-      outw(boardRecPtr->nSpare2, TRIG_REG);    /* Arm the resisual counter now */
+      outw(boardRecPtr->nSpare2, TRIG_REG);    /* Arm the residual counter now */
     }
     insw(ADC_DATA_REG, boardRecPtr->ADC_KernBuffPtr, PACKETSIZE);        /* uses rep insw */
     boardRecPtr->ADC_KernBuffPtr += PACKETSIZE;
@@ -1472,7 +1472,7 @@ static void pci_das1002_AD_PretrigInt(BoardRec *boardRecPtr)
  *  This routine gets called from das1002_Interrupt() when the         *
  *  interrupt was caused by any data going into the FIFO.  Usually     *
  *  gets called when sampling in SINGLEIO mode with interrupts.  For   *
- *  preformance reasons, I am polling in SoftConvert Mode              *
+ *  performance reasons, I am polling in SoftConvert Mode              *
  ***********************************************************************/
 
 static void pci_das1002_AD_NotEmptyInt(BoardRec *boardRecPtr)
@@ -1703,7 +1703,7 @@ static void LoadCounter0(u32 value, BoardRec *boardRecPtr)
       printk("LoadCounter0: load value %#x into Counter 0.\n", value);
   #endif
 
-  /* the mode is in the thrid byte */
+  /* the mode is in the third byte */
   mask = 0xff & (value >> 16);
   mask += C0+LSBFIRST;
   outb_p(mask, COUNTERB_CONTROL); 
@@ -1940,7 +1940,7 @@ static int PacerRead(ADC_ChanRec *chanRec, BoardRec* boardRecPtr, struct file *r
   }
 
   /* Prepare global data for parameterless interrupt handler */
-  boardRecPtr->ADC_CurrChan = chanRec;                         /* pass chanel number to global */
+  boardRecPtr->ADC_CurrChan = chanRec;                         /* pass channel number to global */
   boardRecPtr->ADC_KernBuffPtr = boardRecPtr->buf_virt_addr;   /* same with ADC_KernBuff       */
 
   /* Disable everything first */
@@ -2230,7 +2230,7 @@ void calibrate_pci_das1002_ain( int gain, BoardRec *boardRecPtr )
   #endif
   write_pci_das1002_7376(value, base1);                     /* set ADC gain */ 
 
-  udelay(1000);          /* waint 1 milliseconds when changing gains */
+  udelay(1000);          /* wait 1 milliseconds when changing gains */
 }
 /*************************************************************************** 
  * Reads a byte from the specified address of the                          *

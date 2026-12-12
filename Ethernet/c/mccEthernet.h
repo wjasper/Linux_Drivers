@@ -90,7 +90,7 @@ typedef struct EthernetDeviceInfo_t {
   struct sockaddr_in RemoteHost;                     // internet address of remote host
   int sock;                                          // TCP command socket id 
   int scan_sock;                                     // TCP scan data socket id 
-  uint32_t connectCode;                              // connent code (default 0x0)
+  uint32_t connectCode;                              // connect code (default 0x0)
   unsigned short ProductID;                          // Product ID 
   unsigned short FirmwareVersion;                    // Firmware version 1.01
   unsigned short BootloaderVersion;                  // Bootloader firmware version

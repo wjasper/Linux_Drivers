@@ -2,7 +2,7 @@
 #	
 #	Makefile for building:
 #
-#		pci-dio24H.o:  PCI-DIO24H adapater Linux loadable module.
+#		pci-dio24H.o:  PCI-DIO24H adapter Linux loadable module.
 #		test-dio24H:   Program to test dio24H module
 #
 #               Copyright (C) September 7, 1999

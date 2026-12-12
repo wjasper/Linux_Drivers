@@ -25,7 +25,7 @@
 void BuildGainTable_DE_BTH1208LS(DeviceInfo_BTH1208LS *device_info)
 {
   /* Builds a lookup table of differential mode calibration
-     coefficents to translate values into voltages: The calibration
+     coefficients to translate values into voltages: The calibration
      coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 
@@ -48,7 +48,7 @@ void BuildGainTable_DE_BTH1208LS(DeviceInfo_BTH1208LS *device_info)
 void BuildGainTable_SE_BTH1208LS(DeviceInfo_BTH1208LS *device_info)
 {
   /* Builds a lookup table of differential mode calibration
-     coefficents to translate values into voltages: The calibration
+     coefficients to translate values into voltages: The calibration
      coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 
@@ -110,7 +110,7 @@ double volts_BTH1208LS(uint16_t value, uint8_t range)
 bool DIn_BTH1208LS(DeviceInfo_BTH1208LS *device_info, uint8_t *value)
 {
   /* This command reads the current state of the DIO pins.  A 0 in a
-     bit position indicates the correspoing pin is reading a low
+     bit position indicates the corresponding pin is reading a low
      state, and a 1 indicates a high state.
   */
 
@@ -711,7 +711,7 @@ bool AInConfigW_BTH1208LS(DeviceInfo_BTH1208LS *device_info, uint8_t ranges[4])
 {
   /* This command writes the analog input range configuration for
      AInScan in differential mode.  This command will result in an
-     error respone if an AIn scan is currently running.
+     error response if an AIn scan is currently running.
   */
 
   int sock = device_info->device.sock;
@@ -1317,7 +1317,7 @@ bool SettingsMemoryW_BTH1208LS(DeviceInfo_BTH1208LS *device_info, uint16_t addre
 
 bool BlinkLED_BTH1208LS(DeviceInfo_BTH1208LS *device_info, unsigned char count)
 {
-  /* This comman will blink the device power LED "count" times. */
+  /* This command will blink the device power LED "count" times. */
 
   int sock = device_info->device.sock;
   int dataCount = 1;
@@ -1571,7 +1571,7 @@ bool Ping_BTH1208LS(DeviceInfo_BTH1208LS *device_info, uint16_t *status)
 bool FirmwareVersion_BTH1208LS(DeviceInfo_BTH1208LS *device_info, uint16_t *version)
 {
   /*
-    This command reads the firmware version.  The version consistes of
+    This command reads the firmware version.  The version consists of
     16 bits in hexadecimal BCD notation, i.e. version 2.15 would be
     0x0215.
   */
@@ -1621,7 +1621,7 @@ bool FirmwareVersion_BTH1208LS(DeviceInfo_BTH1208LS *device_info, uint16_t *vers
 bool RadioFirmwareVersion_BTH1208LS(DeviceInfo_BTH1208LS *device_info, uint16_t *version)
 {
   /*
-    This command reads the radio firmware version.  The version consistes of
+    This command reads the radio firmware version.  The version consists of
     16 bits in hexadecimal BCD notation, i.e. version 6.15 would be
     0x0615.
   */

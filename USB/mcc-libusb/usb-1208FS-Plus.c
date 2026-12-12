@@ -85,7 +85,7 @@ static int nBits(uint8_t num)
 
 void usbBuildGainTable_DE_USB1208FS_Plus(libusb_device_handle *udev, float table_DE[NGAINS_USB1208FS_PLUS][NCHAN_DE][2])
 {
-  /* Builds a lookup table of differential mode calibration coefficents to translate values into voltages:
+  /* Builds a lookup table of differential mode calibration coefficients to translate values into voltages:
      The calibration coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 
@@ -113,7 +113,7 @@ void usbBuildGainTable_DE_USB1208FS_Plus(libusb_device_handle *udev, float table
 void usbBuildGainTable_SE_USB1208FS_Plus(libusb_device_handle *udev, float table_SE[NCHAN_SE][2])
 {
   /* Builds a lookup table of differential mode calibration
-     coefficents to translate values into voltages: The calibration
+     coefficients to translate values into voltages: The calibration
      coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 
@@ -233,7 +233,7 @@ void usbDLatchW_USB1208FS_Plus(libusb_device_handle *udev, uint8_t port, uint8_t
 uint16_t usbAIn_USB1208FS_Plus(libusb_device_handle *udev, uint8_t channel, uint8_t mode, uint8_t range)
 {
   /*
-    This command reads the value of an anlog input channel.  This command will result
+    This command reads the value of an analog input channel.  This command will result
     in a bus stall if an AInScan is currently running.
 
     channel: the channel to read (0-7)
@@ -264,15 +264,15 @@ void usbAInScanStart_USB1208FS_Plus(libusb_device_handle *udev, uint32_t count, 
      32-bit timer running at a base rate of 60 MHz.  The timer is
      controlled by pacer_period.  This value is the period of the scan
      and the ADCs are clocked at this rate.  A pulse will be output at
-     the SYNC pin at every pacer_period interval if SYNC is configred
-     as an output.  The equation for calucating pacer_period is:
+     the SYNC pin at every pacer_period interval if SYNC is configured
+     as an output.  The equation for calculating pacer_period is:
 
      pacer_period = [60 MHz / (A/D frequency)] - 1
 
      If pacer_period is set to 0, the device does not generate an A/D
      clock.  It uses the SYNC pin as an input and the user must
-     provide the pacer sourece.  The A/Ds acquire data on every rising
-     edge of SYNC; the manimum allowable input frequency is 52 kHz.
+     provide the pacer source.  The A/Ds acquire data on every rising
+     edge of SYNC; the maximum allowable input frequency is 52 kHz.
 
      The data will be returned in packets untilizing a bulk endpoint.
      The data will be in the format:
@@ -295,7 +295,7 @@ void usbAInScanStart_USB1208FS_Plus(libusb_device_handle *udev, uint32_t count, 
      restart after retrig_count samples have been acquired.  The count
      parameter specifies the total number of samples to acquire and
      shold be greater than or equal to retrig_count.  Specifying 0 for
-     count causes continuous retrigger scans.  The data is stll sent
+     count causes continuous retrigger scans.  The data is still sent
      as a continuous stream during retrigger scan so the last data
      from a previous scan will not be transferred until the beginning
      of the next retrigger scan if it does no end on a packet

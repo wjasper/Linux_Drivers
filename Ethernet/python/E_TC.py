@@ -303,7 +303,7 @@ class E_TC:
     """
     This command reads the DIO configuration value.  A 1 in a bit
     position indicates the corresponding pin is set to an input, a 0
-    indicates it is set to an output.  The power on devault is all 1 (input)
+    indicates it is set to an output.  The power on default is all 1 (input)
     """
         
     dataCount = 0
@@ -430,7 +430,7 @@ class E_TC:
     
     channel_mask:  bitmask, the channels to be read
     units:         the units for the returned values
-                    0 - Celsius, linerarized by TC type
+                    0 - Celsius, linearized by TC type
                     1 - Voltage
                     2 - ADC code (uncalibrated)
     wait:           0 - return current value, 1 - wait for new readings before returning
@@ -1487,7 +1487,7 @@ class E_TC:
            00 - Alarm can only be set by valid temperature reading
            01 - An open thermocouple or common-mode voltage error will also set the alarm
            10 - Only an open thermocouple or common-mode voltage will set the alarm,
-                termperature is ignored.
+                temperature is ignored.
            11 - invalid.
       bit 7: reserved.
     
@@ -1537,7 +1537,7 @@ class E_TC:
 
   def AlarmConfig_W(self):
     """
-    This command writesthe temperature alarm configurations. There
+    This command writes the temperature alarm configurations. There
     are configuration values and two threshold values for each of the
     thermocouple channels. The configuration is stored in EEPROM and
     restored at power on.
@@ -1561,7 +1561,7 @@ class E_TC:
            00 - Alarm can only be set by valid temperature reading
            01 - An open thermocouple or common-mode voltage error will also set the alarm
            10 - Only an open thermocouple or common-mode voltage will set the alarm,
-                termperature is ignored.
+                temperature is ignored.
            11 - invalid.
       bit 7: reserved.
       
@@ -2376,13 +2376,13 @@ class E_TC:
     code and 0x1FC00000 - 0x1FC01FFF for C startup code and
     interrupts.  Writes outside these ranges are ignored.  The
     bootloader memory is write protected and must be unlocked in
-    order to write the memory.  The unlock proceedure is to write the
+    order to write the memory.  The unlock procedure is to write the
     unlock code 0xAA55 to address 0xFFFFFFFE.  Writes to the entire
     memory range are then possible.  Write any other value to address
     0xFFFFFFFE to lock the memory after writing.
     
     The FLASH memory must be erased prior to programming.  A bulk
-    erase is perfomred by writing 0xAA55 to address 0x80000000 after
+    erase is performed by writing 0xAA55 to address 0x80000000 after
     unlocking the memory for write.  The bulk erase will require
     approximately 150ms to complete.  Once the erase is complete, the
     memory may be written; however, the device will not be able to
@@ -2390,9 +2390,9 @@ class E_TC:
     reset until the bootloader is completely written and verified
     using BootloaderMemory_R().
     
-    The writes are perfomred on 4-byte boundaries internally and it
+    The writes are performed on 4-byte boundaries internally and it
     is recommended that the output data be sent in the same manner.
-    The amount of data to be written is inferred frolm the frame
+    The amount of data to be written is inferred from the frame
     count - 2. The maximum count value is 1024.
     """
 

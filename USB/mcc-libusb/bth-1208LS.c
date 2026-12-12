@@ -38,7 +38,7 @@ enum Mode {Differential, SingleEnded};
 void usbBuildGainTable_DE_BTH1208LS(libusb_device_handle *udev, float table_DE[NGAINS][NCHAN_DE][2])
 {
   /* Builds a lookup table of differential mode calibration
-     coefficents to translate values into voltages: The calibration
+     coefficients to translate values into voltages: The calibration
      coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 
@@ -66,7 +66,7 @@ void usbBuildGainTable_DE_BTH1208LS(libusb_device_handle *udev, float table_DE[N
 void usbBuildGainTable_SE_BTH1208LS(libusb_device_handle *udev, float table_SE[NCHAN_SE][2])
 {
   /* Builds a lookup table of differential mode calibration
-     coefficents to translate values into voltages: The calibration
+     coefficients to translate values into voltages: The calibration
      coefficients are stored in onboard FLASH memory on the device in
      IEEE-754 4-byte floating point values.
 
@@ -122,7 +122,7 @@ void usbDIn_BTH1208LS(libusb_device_handle *udev, uint8_t* value)
 void usbDOut_BTH1208LS(libusb_device_handle *udev, uint8_t value)
 {
   /* This command writes the DIO output latch values.  The factory
-     power on default is all 1 (pins are floting).  Since the outputs
+     power on default is all 1 (pins are floating).  Since the outputs
      are open drain, writing a 0 turns on the low side transistor and
      drives a 0 to the port pin and writing a 1 turns off the
      transistor and allows the pin to float.  The bits are mapped to
@@ -140,7 +140,7 @@ void usbDOut_BTH1208LS(libusb_device_handle *udev, uint8_t value)
 void usbDOutR_BTH1208LS(libusb_device_handle *udev, uint8_t *value)
 {
   /* This command reads the DIO output latch values.  The factory
-     power on default is all 1 (pins are floting).  Since the outputs
+     power on default is all 1 (pins are floating).  Since the outputs
      are open drain, writing a 0 turns on the low side transistor and
      drives a 0 to the port pin and writing a 1 turns off the
      transistor and allows the pin to float.  The bits are mapped to

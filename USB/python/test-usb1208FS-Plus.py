@@ -30,7 +30,7 @@ def toContinue():
     return False
 
 def main():
-  # initalize the class
+  # initialize the class
   try:
     usb1208FS_Plus = usb_1208FS_Plus()
     print("USB-1208FS_Plus device found.")
@@ -222,7 +222,7 @@ def main():
       print('Test of Analog Ouput Scan')
       print('Hook up scope to VDAC Channel 0 or 1')
       frequency = 2*float(input('Enter desired frequency of square wave [Hz]: '))
-      data = [0]*256  # holds 12 bit unsigned analog outout data
+      data = [0]*256  # holds 12 bit unsigned analog output data
       for i in range(32):
         data[4*i] = 0X0
         data[4*i+1] = 0x800

@@ -42,7 +42,7 @@ static int nBits8(uint8_t num)
 bool DIn_E_TC(DeviceInfo_TC *device_info, uint8_t *value)
 {
   /* This command reads the current state of the DIO pins.  A 0 in a
-     bit position indicates the correspoing pin is reading a low
+     bit position indicates the corresponding pin is reading a low
      state, and a 1 indicates a high state.
   */
 
@@ -254,8 +254,8 @@ bool DConfigW_E_TC(DeviceInfo_TC *device_info, uint8_t value)
   /* This command writes the DIO configuration value.  A 1 in a bit
      position sets the corresponding pin to an input, a 0 sets it to
      an output .  The power on default is all 1 (input).  If one or
-     more alarms are configured, they will forcde the corresponding
-     DIO bit to an output and may or may be overriddrn with this
+     more alarms are configured, they will forced the corresponding
+     DIO bit to an output and may or may be overridden with this
      command.
   */
 
@@ -340,7 +340,7 @@ bool Tin_E_TC(DeviceInfo_TC *device_info, uint8_t channel_mask, uint8_t units, u
 
      channel_mask:  bitmask, the channels to be read
      units:         the units for the returned values
-                      0 - Celsius, linerarized by TC type
+                      0 - Celsius, linearized by TC type
                       1 - Voltage
                       2 - ADC code (uncalibrated)
      wait:            0 - return current value, 1 - wait for new readings before returning
@@ -1513,7 +1513,7 @@ bool AlarmConfigR_E_TC(DeviceInfo_TC *device_info)
             00 - Alarm can only be set by valid temperature reading
             01 - An open thermocouple or common-mode voltage error will also set the alarm
             10 - Only an open thermocouple or common-mode voltage will set the alarm,
-                 termperature is ignored.
+                 temperature is ignored.
             11 - invalid.
       bit 7: reserved.
 
@@ -1594,7 +1594,7 @@ bool AlarmConfigW_E_TC(DeviceInfo_TC *device_info)
             00 - Alarm can only be set by valid temperature reading
             01 - An open thermocouple or common-mode voltage error will also set the alarm
             10 - Only an open thermocouple or common-mode voltage will set the alarm,
-                 termperature is ignored.
+                 temperature is ignored.
             11 - invalid.
       bit 7: reserved.
 

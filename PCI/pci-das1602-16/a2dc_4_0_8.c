@@ -375,7 +375,7 @@ static int das1602_init_one(struct pci_dev *pdev, const struct pci_device_id *en
   init_waitqueue_head(&das1602_16_wait);
   spin_lock_init(&das1602_lock);
 
-  /* Reset FIFO interrupts and disable all interupts */
+  /* Reset FIFO interrupts and disable all interrupts */
   wReg = (ADFLCL | INTCL | EOACL | DAHFCL | DAEMCL );
   BoardData.nSpare0 = 0x0;
   outw(wReg, IRQ_REG);
@@ -503,7 +503,7 @@ static int das1602_open(struct inode *iNode, struct file *filePtr)
     ChanADC[minor].hiChan = minor;
     ChanADC[minor].pretrigCount = 0;                /* turn pretrigger off         */
 
-    /* Reset FIFO interrupts and disable all A/D interupts */
+    /* Reset FIFO interrupts and disable all A/D interrupts */
     wReg = (ADFLCL | INTCL | EOACL);
     spin_lock_irqsave(&das1602_lock, flags);
     BoardData.nSpare0 &= ~(EOAIE | INTE);
@@ -551,7 +551,7 @@ static int das1602_open(struct inode *iNode, struct file *filePtr)
       ChanDAC[port].threshold = 0xffff;
     }
 
-    /* Reset FIFO interrupts and disable all D/A interupts */
+    /* Reset FIFO interrupts and disable all D/A interrupts */
     wReg = (DAHFCL | DAEMCL);
     spin_lock_irqsave(&das1602_lock, flags);
     BoardData.nSpare0 &= ~(DAHFIE | DAEMIE);
@@ -998,7 +998,7 @@ static long das1602_ioctl(struct file *filePtr, unsigned int cmd, unsigned long 
         SetTrigger(arg, minor);
         break;
       case ADC_PRETRIG:
-        /* sets up the borad for pre-trigger.  The PretrigCount value must
+        /* sets up the board for pre-trigger.  The PretrigCount value must
            be less than 32768 and also less than TotalCount - 512.
         */
         if ( arg >= 32768 ) {
@@ -1291,13 +1291,13 @@ static void pci_das1602_AD_HalfFullInt(void)
     ADC_KernBuffPtr += PACKETSIZE;
     WordsToRead -= PACKETSIZE;
     if (WordsToRead < 2*PACKETSIZE && WordsToRead > PACKETSIZE) {
-      BoardData.nSpare2 |= ARM;             /* Arm the resisual at next ADHF */
+      BoardData.nSpare2 |= ARM;             /* Arm the residual at next ADHF */
       outw(BoardData.nSpare2,  TRIG_REG);
     }
   } else if (WordsToRead < 2*PACKETSIZE && WordsToRead > PACKETSIZE) {
     if ( !(BoardData.nSpare2 & ARM)) {
       BoardData.nSpare2 |=  ARM | FFM0;
-      outw(BoardData.nSpare2, TRIG_REG);    /* Arm the resisual counter now */
+      outw(BoardData.nSpare2, TRIG_REG);    /* Arm the residual counter now */
     }
     insw(ADC_DATA_REG, ADC_KernBuffPtr, PACKETSIZE);        /* uses rep insw */
     ADC_KernBuffPtr += PACKETSIZE;
@@ -1363,7 +1363,7 @@ static void pci_das1602_AD_PretrigInt(void)
  *  This routine gets called from das1602_Interrupt() when the         *
  *  interrupt was caused by any data going into the FIFO.  Usually     *
  *  gets called when sampling in SINGLEIO mode with interrupts.  For   *
- *  preformance reasons, I am polling in SoftConvert Mode              *
+ *  performance reasons, I am polling in SoftConvert Mode              *
  ***********************************************************************/
 
 static void pci_das1602_AD_NotEmptyInt(void)
@@ -1779,7 +1779,7 @@ static void LoadCounter0(u32 value)
     printk("LoadCounter0: load value %#lx into Counter 0.\n", (long) value);
   #endif
 
-  /* the mode is in the thrid byte */
+  /* the mode is in the third byte */
   mask = 0xff & (value >> 16);
   mask += C0+LSBFIRST;
   outb_p(mask, COUNTERB_CONTROL); 
@@ -2025,7 +2025,7 @@ static int PacerRead(ADC_ChanRec *chanRec)
 
   /* Prepare global data for parameterless interrupt handler */
 
-  ADC_CurrChan = chanRec;                        /* pass chanel number to global */
+  ADC_CurrChan = chanRec;                        /* pass channel number to global */
   ADC_KernBuffPtr = ADC_KernBuff;                /* same with ADC_KernBuff       */
 
   /* Disable everything first */
@@ -2219,7 +2219,7 @@ static void PacerWrite(int channel)
     LoadDACPacer(&BoardData);
   }
 
-  /* contiue with DAC Control Register */
+  /* continue with DAC Control Register */
   wReg |= START | LDAEMCL;
 
   /* update correct gains, and HS bits ... */
@@ -2427,7 +2427,7 @@ static void calibrate_pci_das1602_ain(int gain)
   value = get_pci_das1602_nVRam(addr);    /* get ADC gain */
   write_pci_das1602_8402(0, value);       /* pot #0 is for gain */
 
-  udelay(1000);          /* waint 1 milliseconds when changing gains */
+  udelay(1000);          /* wait 1 milliseconds when changing gains */
 }
 /*************************************************************************** 
  * Reads a byte from the specified address of the                          *

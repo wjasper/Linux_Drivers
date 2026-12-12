@@ -103,7 +103,7 @@ class usb_2400(mccUSB):
   AIN_SCAN_QUEUE   = 0x14   # Read/Write analog input channel gain queue
   AIN_SETTING      = 0x16   # Front end setting test
 
-  # Analog output Commands (USB-2408-2AO oly)
+  # Analog output Commands (USB-2408-2AO only)
   AOUT             = 0x18   # Write analog output channel
   AOUT_SCAN_START  = 0x19   # Start analog output scan
   AOUT_SCAN_STOP   = 0x1A   # Stop analog output scan
@@ -310,7 +310,7 @@ class usb_2400(mccUSB):
   def AInScanQueue(self):
     '''
     This command reads or writes the analog input scan channel queue.  The
-    queue may have a maximum of 64 entries.  The queue can not be mondified
+    queue may have a maximum of 64 entries.  The queue can not be modified
     during an AInScan.
 
     The minimum pacer period can be calculated from the queue data.  The formula is:
@@ -442,7 +442,7 @@ class usb_2400(mccUSB):
     will result in a bus stall if AInScan is currently running.
 
     The sample rate is set by an internal incrementing timer running
-    at a base rate of 50 kHz.  The timer is controllered by
+    at a base rate of 50 kHz.  The timer is controlled by
     pacer_period.  The timer will be reset and samples acquired when
     its value equals pacer_period.  The equation for calculating
     paercer_period is:
@@ -672,7 +672,7 @@ class usb_2400(mccUSB):
     '''
       The command will enable measurement of the TC cal source
       value: 0: normal operation
-             1: TC cal source measurment mode (JP3)
+             1: TC cal source measurement mode (JP3)
     '''
     request_type = libusb1.LIBUSB_TYPE_VENDOR
     wValue = 0
@@ -770,7 +770,7 @@ class usb_2400(mccUSB):
     '''This command reads or writes the program memory in the
     microcontroller.  This command is not accepted unless the device
     is in update mode.  This command will normally be used when
-    downloading a new hex file, so it supports the momory ranges that
+    downloading a new hex file, so it supports the memory ranges that
     may be found in the hex file.  The number o f bytes to be read or
     written much be specified in wLength.
 
@@ -778,7 +778,7 @@ class usb_2400(mccUSB):
     transfers that originate on a 64-byte boundary.
 
     Isolated microcontroller: The device must receive data in 64-byte
-    transfers that orginate on a 256-byte boundary.
+    transfers that originate on a 256-byte boundary.
     '''
     request_type = libusb1.LIBUSB_TYPE_VENDOR
     wValue = 0
@@ -1020,7 +1020,7 @@ class usb_2408_2AO(usb_2400):
 
   def AOutScanStatus(self):
     '''
-    This comamnd reads the status of the analog output scan:
+    This command reads the status of the analog output scan:
     depth: the number of samples currently in the FIFO (max 1024)
     status: bit 0: 1 = scan running
             bit 1: 1 = scan underrun
@@ -1229,7 +1229,7 @@ class usb_2416_4AO(usb_2400):
 
   def AOutScanStatus(self):
     '''
-    This comamnd reads the status of the analog output scan:
+    This command reads the status of the analog output scan:
     depth: the number of samples currently in the FIFO (max 1024)
     status: bit 0: 1 = scan running
             bit 1: 1 = scan underrun

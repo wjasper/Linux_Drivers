@@ -45,7 +45,7 @@
 
 /* Analog Output Commands  USB-2600X-2A0 only*/
 #define AOUT             (0x18)   // Read/Write analog output channel
-#define AOUT_SCAN_START  (0x1A)   // Start analog ouput scan
+#define AOUT_SCAN_START  (0x1A)   // Start analog output scan
 #define AOUT_SCAN_STOP   (0x1B)   // Stop analog output scan
 #define AOUT_CLEAR_FIFO  (0x1C)   // Clear data in analog output FIFO
 
@@ -85,7 +85,7 @@ static int wMaxPacketSize;  // will be the same for all devices of this type so
 void usbBuildGainTable_USB2600(libusb_device_handle *udev, float table[NGAINS_2600][2])
 {
   /* 
-     Builds a lookup table of calibration coefficents to translate values into voltages:
+     Builds a lookup table of calibration coefficients to translate values into voltages:
        voltage = value*table[gain#][0] + table[gain#][1]
      only needed for fast lookup.
   */
@@ -105,7 +105,7 @@ void usbBuildGainTable_USB2600(libusb_device_handle *udev, float table[NGAINS_26
 void usbBuildGainTable_USB26X7(libusb_device_handle *udev, float table_AO[NCHAN_AO_26X7][2])
 {
   /*
-    Builds a lookup table of calibration coefficents to translate values into voltages:
+    Builds a lookup table of calibration coefficients to translate values into voltages:
     corrected value = value*table[VDAC#][0] + table[VDAC][1]
   */
 
@@ -296,7 +296,7 @@ void usbAInScanStart_USB2600(libusb_device_handle *udev, uint32_t count, uint32_
      lowchannel sample n: lowchannel + 1 sample n: ... :hichannel sample n
 
      The scan will not begin until the AInScanStart command is sent (and
-     any trigger conditiions are met.)  Data will be sent until reaching
+     any trigger conditions are met.)  Data will be sent until reaching
      the specified count or an AInScanStop command is sent.
 
      The packet_size parameter is used for low sampling rates to avoid
@@ -319,7 +319,7 @@ void usbAInScanStart_USB2600(libusb_device_handle *udev, uint32_t count, uint32_
 
   struct AInScan_t {
     uint32_t count;        // The total number of scans to perform (0 for continuous scan)
-    uint32_t retrig_count; // The numer of scans to perform for each trigger in retrigger mode.
+    uint32_t retrig_count; // The number of scans to perform for each trigger in retrigger mode.
     uint32_t pacer_period; // The pacer timer period value. (0 for AI_CLK_IN).
     uint8_t packet_size;   // Number of samples - 1 to transfer at a time. 
     uint8_t options;       /* bit 0:  1 = burst mode
@@ -361,7 +361,7 @@ int usbAInScanRead_USB2600(libusb_device_handle *udev, int nScan, int nChan, uin
 {
   char value[MAX_PACKET_SIZE_HS];
   int ret = -1;
-  int nbytes = nChan*nScan*2;   // nuber of bytes to read;
+  int nbytes = nChan*nScan*2;   // number of bytes to read;
   int transferred;
   uint8_t status;
 
@@ -555,7 +555,7 @@ void usbAOutScanStart_USB26X7(libusb_device_handle *udev, uint32_t count, uint32
                   bit 2: 1 = include channel 2 in output scan
                   bit 3: 1 = include channel 3 in output scan
                   bit 4: 1 = use trigger
-                  bit 5: 1 = retirgger mode, 0 = normal trigger
+                  bit 5: 1 = retrigger mode, 0 = normal trigger
 		  bit 6: reserved
 		  bit 7: reserved
 		  

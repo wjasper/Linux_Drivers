@@ -71,10 +71,10 @@ extern "C" {
 #define LOGGING_STATE (0x1 << 8)        // 1 = Delayed Start or Logging,  0 = Off
 #define UNREAD        (0x1 << 9)        // 1 = Data has NOT been downloaded.
                                         // 0 = Data has been downloaded.
-#define BATTERY_LOW   (0x1 << 10)       // 1 = During the last acquistion battery
+#define BATTERY_LOW   (0x1 << 10)       // 1 = During the last acquisition battery
                                         //     level dropped to a low level 
                                         //     and logging stopped
-#define BATTERY_FAIL  (0x1 << 11)       // 1 = During the last acquistion battery
+#define BATTERY_FAIL  (0x1 << 11)       // 1 = During the last acquisition battery
                                         //     level dropped to a critical level 
                                         //     and logging stopped
 #define SENSOR_FAIL   (0x1 << 12)       // 1 = During last acquisition there were sensor errors. EL-USB-2 Only

@@ -501,7 +501,7 @@ static int das08_ioctl(struct inode *iNode, struct file *filePtr, unsigned int c
 static void das08_TimerHandler(LONG unused)
 {
   /* 
-     we should only be here if an interrupt occured while 
+     we should only be here if an interrupt occurred while 
      we were reading half the FIFO 
   */
 
@@ -604,7 +604,7 @@ static int TrigRead(WORD *kernBuff, ADC_ChanRec *chan)
   #endif
 
   /* Prepare global data for parameterless interrupt handler */
-  CurrChan = chan;                         /* pass chanel number to global */
+  CurrChan = chan;                         /* pass channel number to global */
   KernBuffPtr = KernBuff;                  /* same with KernBuff           */
   WordsToRead = chan->count;
 
@@ -644,7 +644,7 @@ static void LoadCounter0( LONG value )
       printk("LoadCounter0: load value %#lx into Counter 0.\n", value);
   #endif
 
-  /* the mode is in the thrid byte */
+  /* the mode is in the third byte */
   mask = 0xff & (value >> 16);
   mask += C0+LSBFIRST;
   outb_p(mask, COUNTER_CONTROL); 
@@ -673,7 +673,7 @@ static void LoadCounter1( LONG value )
       printk("LoadCounter0: load value %#lx into Counter 0.\n", value);
   #endif
 
-  /* the mode is in the thrid byte */
+  /* the mode is in the third byte */
   mask = 0xff & (value >> 16);
   mask += C1+LSBFIRST;
   outb_p(mask, COUNTER_CONTROL); 
@@ -702,7 +702,7 @@ static void LoadCounter2( LONG value )
       printk("LoadCounter0: load value %#lx into Counter 0.\n", value);
   #endif
 
-  /* the mode is in the thrid byte */
+  /* the mode is in the third byte */
   mask = 0xff & (value >> 16);
   mask += C2+LSBFIRST;
   outb_p(mask, COUNTER_CONTROL); 

@@ -91,7 +91,7 @@
  ***************************************/
 // Input A/B Configuration
 #define DISABLE_AB  0x40  // Disable A and B inputs
-#define ENABLE_AB   0x41  // Enable A and B inptus
+#define ENABLE_AB   0x41  // Enable A and B inputs
 
 // LCNTR/LOL pin configuration
 #define LCNTR       0x40  // LCNTR/LOL is CNTR input

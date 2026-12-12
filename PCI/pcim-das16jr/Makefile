@@ -1,7 +1,7 @@
 ##############################################################################
 #	Makefile for building:
 #
-#		adc.o:    PCIM-16JR/16 A/D adapater Linux loadable module.
+#		adc.o:    PCIM-16JR/16 A/D adapter Linux loadable module.
 #		test-das16jr:   Program to test adc module
 #
 #               Copyright (C) 2011

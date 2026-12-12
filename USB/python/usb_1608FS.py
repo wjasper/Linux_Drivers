@@ -36,7 +36,7 @@ class usb_1608FS(mccUSB):
 
   # Status Bits
   SYNC               = 0x1  # 0 = Sync slave,             1 = Sync master
-  EXT_TRIG_EDGE      = 0x2  # 0 = trigger falleng edge,   1 = trigger rising edge
+  EXT_TRIG_EDGE      = 0x2  # 0 = trigger falling edge,   1 = trigger rising edge
   GATED_SYNC         = 0x4  # 0 = normal sync(slave mode) 1 = gated sync  
   UPDATE_MODE        = 0x8  # 1 = program memory update mode
 
@@ -85,7 +85,7 @@ class usb_1608FS(mccUSB):
   BLINK_LED        = 0x40   # Causes LED to blink
   RESET            = 0x41   # Reset USB interface
   SET_TRIGGER      = 0x42   # Configure external trigger
-  SET_SYNC         = 0x43   # Configure sync input/ouput
+  SET_SYNC         = 0x43   # Configure sync input/output
   GET_STATUS       = 0x44   # Retrieve device status
   SET_CAL          = 0x45   # Set CAL output
 
@@ -551,7 +551,7 @@ class usb_1608FS(mccUSB):
     The timer will be reset and provide an internal interrupt with its
     value equals timer_preload.  This allows for a lowest rate of
     0.596 Hz (1:256 prescale, preload = 0xFFFF).  It is preferable to
-    keep the prescaler to the lowest value that will achive the
+    keep the prescaler to the lowest value that will archive the
     desired rate.
 
               preload = (10 MHz / (frequency * prescaler)) - 1
@@ -763,13 +763,13 @@ class usb_1608FS(mccUSB):
 
   def MemRead(self, address, mem_type, count):
     """
-    This command reads data from the configuration memeory (EEPROM).
+    This command reads data from the configuration memory (EEPROM).
     All of the memory may be read
 
     Address 0x000 - 0x07F are reserved for firmware data
     Address 0x080 - 0x3FF are available for use as calibration or user data
     
-     address:  the start addess for the read
+     address:  the start address for the read
      mem_type: the memory type to read (0 = EEPROM, 1 = SRAM)
      count:    the number of byes to read (62 max)
     """
@@ -889,13 +889,13 @@ class usb_1608FS(mccUSB):
     kHz) This may also be used with an external trigger; the
     external trigger signal should be brought to the master device,
     and all devices will begin sampling when the master is
-    triggered.  If a device is configred as a slave, it will not
+    triggered.  If a device is configured as a slave, it will not
     acquire data when given an AInScan ommand until it detects a
     pulse on the sync input.  If configured as a slave with a
     continuous clock, an additional sync pulse is required to set up
     the AInScan.  If configured as a slave with a gated clock, the
     additional sync pulse is not required.  However, if a sync pulse
-    is receied while the AInScan setup is being performed by the
+    is received while the AInScan setup is being performed by the
     device, improper operation may result.  this is intennded for
     use when synchronizing with another USB-1608FS, where the sync
     signal will not be present until the master device has been
@@ -919,7 +919,7 @@ class usb_1608FS(mccUSB):
 
   def Status(self):
     """
-    This command retrives the status of the device
+    This command retrieves the status of the device
      Bit 0: 0 = Sync slave,               1 = sync master
      Bit 1: 0 = Trigger falling edge,     1 = trigger rising edge
      Bits 2-14 unused.
@@ -1024,7 +1024,7 @@ class usb_1608FS(mccUSB):
   def WriteSerial(self, serial):
     """
     This command sends a new serial number to the device.  The serial number consists
-    of 8 bytes, typically ASCII numberic or hexadecimal digits (i.e. "00000001").
+    of 8 bytes, typically ASCII numeric or hexadecimal digits (i.e. "00000001").
     Note: The new serial number will be programmed but not used until hardware reset.
     """
     request_type = libusb1.LIBUSB_ENDPOINT_OUT | \

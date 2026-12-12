@@ -376,7 +376,7 @@ class usb_1408FS_Plus(mccUSB):
 
      options:  bit field that controls scan options
        bit 0: 1 = immediate transfer mode, 0 = block transfer mode
-       bit 1: 1 = differnetal mode, 0 = single ended mode
+       bit 1: 1 = differential mode, 0 = single ended mode
        bits 2-4: Trigger setting
                    0: no trigger
                    1: Edge/rising
@@ -827,7 +827,7 @@ class usb_1408FS_Plus(mccUSB):
     """
     This commands reads the device USB serial number.  The serial
     number consists of 8 bytes, typically ASCII numeric or hexadecimal
-    digits (i.e. "00000001"). The new serial number will be wtored but
+    digits (i.e. "00000001"). The new serial number will be stored but
     not used until the device is reset.
     """
     

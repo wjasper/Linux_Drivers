@@ -119,7 +119,7 @@ typedef struct BOARD_REC {
   int IRQComplete;
   u32 buf_phy_size;              // size in bytes of the buffer for this board
   dma_addr_t buf_bus_addr;       // bus address of the DMA buffer for this board
-  u16 *buf_virt_addr;            // virtual kernal (cpu) address of dma buffer
+  u16 *buf_virt_addr;            // virtual kernel (cpu) address of dma buffer
   u16 *ADC_KernBuffPtr;          // pointer into the data buffer array
   ADC_ChanRec *ADC_CurrChan;     // Pointer to current channel
   #if LINUX_VERSION_CODE > KERNEL_VERSION(4,10,0)
@@ -142,7 +142,7 @@ typedef struct BOARD_REC {
 /*************************************************************************
 *          base1+0x50                PCI_9052_SOURCE_SELECT              *
 **************************************************************************/
-#define OUT0   0x4  /* 0 = Interrupt input user connector, 1 = Counter 2 ouptput */
+#define OUT0   0x4  /* 0 = Interrupt input user connector, 1 = Counter 2 output */
 
 /*************************************************************************
 * STATUS_REG         base2+0x2              Status Register              *
@@ -153,9 +153,9 @@ typedef struct BOARD_REC {
 #define MUX1  0x02      /* Current multiplexor channel */
 #define MUX2  0x04      /* Current multiplexor channel */
 #define IRQ   0x08      /* 1 = positive edge detected  */
-#define IP1   0x10      /* digial input line IP1       */
-#define IP2   0x20      /* digial input line IP2       */
-#define IP3   0x40      /* digial input line IP3       */
+#define IP1   0x10      /* digital input line IP1       */
+#define IP2   0x20      /* digital input line IP2       */
+#define IP3   0x40      /* digital input line IP3       */
 #define EOC   0x80      /* 1=A/D busy, 0=not busy      */
 
 /* Write */

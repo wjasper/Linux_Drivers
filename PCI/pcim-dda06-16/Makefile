@@ -2,7 +2,7 @@
 #	
 #	Makefile for building:
 #
-#		pcim-dda06-16.o: PCIM-DDA06/16 adapater Linux loadable module.
+#		pcim-dda06-16.o: PCIM-DDA06/16 adapter Linux loadable module.
 #		test-dda06-16:   Program to test PCIM-DDA06/16 module
 #
 #               Copyright (C) March 13, 2020
